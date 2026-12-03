@@ -28,7 +28,7 @@ jobs:
       # --- PHP / Composer ---
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.3" # mets la même version que sur l'hébergeur
+          php-version: "8.4" # mets la même version que sur l'hébergeur (>= 8.4.1 requis par ton composer.lock)
           tools: composer:v2
 
       - name: Composer install (prod)
