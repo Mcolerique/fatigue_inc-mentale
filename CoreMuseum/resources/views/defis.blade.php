@@ -1,4 +1,4 @@
-@extends('layouts.main_layout')
+@extends('templates.base')
 
 
 @section('body')
