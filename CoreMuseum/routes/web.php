@@ -2,9 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::view('/', 'welcome')->name('view_accueil');
 
 Route::view('/contact', 'contact')->name('view_contact');
 Route::view('/mentions', 'mentions')->name('view_mentions');
