@@ -1,2 +1,6 @@
-@include('layouts.header')
-@include('layouts.footer')
+@extends('templates.base')
+
+@section('title', 'Contact')
+@section('body')
+
+@endsection
