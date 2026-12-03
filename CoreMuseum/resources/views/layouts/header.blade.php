@@ -1,14 +1,14 @@
-<header
-    class="w-full shrink-0 z-50 text-custom-font border-b bg-custom-bg-one border-b-custom-bg-one">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-6 sm:px-6">
+<header class="w-full shrink-0 z-50 text-custom-font border-b bg-custom-bg-one border-b-custom-bg-one">
+    <div x-data="{ count: 0 }" class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-6 sm:px-6">
 
         {{-- Logo + titre --}}
-        <a class="size-14 flex items-center gap-4 ">
+        <a x-on:click="count++" class="size-14 flex items-center gap-4 ">
             <img src="{{ asset('images/logo.png') }}" alt="Logo du Musée Incrémental"
                 class="h-15 w-30 object-contain mask-radial-farthest-corner">
             <h1 class="text-lg font-semibold tracking-tight  sm:text-xl">
                 Musée Incrémental
             </h1>
+            <span class="text-lg font-semibold" x-show="count != 0" x-text="count"></span>
         </a>
 
         {{-- Navigation + bouton --}}
