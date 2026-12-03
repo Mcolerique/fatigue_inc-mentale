@@ -1,5 +1,5 @@
 <footer
-    class="h-1/12 flex flex-col border rounded-t-2xl fixed inset-x-0 bottom-0 bg-custom-bg-one text-custom-font w-screen">
+    class="w-full shrink-0 flex flex-col py-3 border rounded-t-2xl bg-custom-bg-one text-custom-font">
     <nav class="flex flex-row justify-evenly">
         <a href="{{ route('view_mentions') }}">Mentions légales</a>
         <a href="{{ route('view_confidential') }}">Confidentialité</a>
