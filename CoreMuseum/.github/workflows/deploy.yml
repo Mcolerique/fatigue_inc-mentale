@@ -1,0 +1,68 @@
+# À placer dans : .github/workflows/deploy.yml
+# Se déclenche à chaque push sur main (un merge de PR = un push sur main)
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permet aussi de lancer le déploiement à la main
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # --- PHP / Composer ---
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3" # mets la même version que sur l'hébergeur
+          tools: composer:v2
+
+      - name: Composer install (prod)
+        run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress
+
+      # --- Vite / Tailwind / Alpine ---
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Build des assets
+        run: |
+          npm ci
+          npm run build
+
+      # --- Envoi sur le serveur ---
+      - name: Préparer la clé SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Rsync du code
+        run: |
+          rsync -az --delete \
+            --exclude=".git" \
+            --exclude=".github" \
+            --exclude="node_modules" \
+            --exclude="tests" \
+            --exclude=".env" \
+            --exclude="/storage/" \
+            --exclude="/database/database.sqlite" \
+            ./ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}/"
+
+      - name: Commandes Laravel post-déploiement
+        run: |
+          ssh "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" "
+            cd ${{ secrets.DEPLOY_PATH }} &&
+            mkdir -p storage/app/public storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache &&
+            php artisan migrate --force &&
+            php artisan storage:link || true &&
+            php artisan optimize
+          "
