@@ -20,7 +20,7 @@ return new class extends Migration
             $table->enum('conservation',['courte','longue']);
             $table->enum('role',['admin','user']);
             $table->enum('statut',['valide','refuse','pause','attente','suppression']);
-
+            $table->timestamps();
         });
     }
 

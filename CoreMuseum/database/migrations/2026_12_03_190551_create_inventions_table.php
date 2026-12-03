@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('inventions', function (Blueprint $table) {
             $table->id();
-            $table->timestamps('cree_le');
+            $table->timestamps();
             $table->text('nom_invention');
             $table->date('date_invention');
             $table->text('ref_image');
             $table->text('description');
-            $table->integer('createur');
+            $table->foreignId('createur')->constrained('myusers');
             $table->boolean('validee');
         });
     }

@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('themes', function (Blueprint $table) {
             $table->id();
-            $table->text('nom');
+            $table->string('nom')->unique();
+            $table->timestamps();
         });
     }
 
