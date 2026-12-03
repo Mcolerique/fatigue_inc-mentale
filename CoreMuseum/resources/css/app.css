@@ -15,3 +15,26 @@
     --color-custom-accent-two: #645e9d;
     --color-custom-bg-two: #201e1f;
 }
+
+/* pour la page défis */
+@layer components {
+    .defi-link {
+        @apply rounded-md px-1 py-1 transition hover:bg-custom-accent-one;
+    }
+
+    .defi-details {
+        @apply [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-hidden details-content:transition-all details-content:transition-discrete details-content:duration-400 open:details-content:h-auto;
+    }
+
+    .defi-summary {
+        @apply w-fit rounded-md px-1 py-1 transition hover:bg-custom-accent-one;
+    }
+}
+
+.defi-h1 {
+    @apply text-white text-2xl;
+}
+
+.defi-details p {
+    @apply text-justify hyphens-auto;
+}

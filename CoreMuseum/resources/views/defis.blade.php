@@ -2,70 +2,134 @@
 
 
 @section('body')
-    <header>Défis nuit de l'info 2026</header>
+    <header class="mx-auto max-w-4xl px-4 py-8">
+        <h1 class="defi-h1">Défis choisis par l'équipe</h1>
+    </header>
 
-    <section>
-        <h3>All in sur l'expérience utilisateur</h3>
+    <section class="mx-auto max-w-4xl px-4 py-8 border-2 rounded-sm border-white text-white">
 
-        <a href="https://nuitdelinfo.com/defis/01a231bc-3fea-7c6d-a36e-69908c2c7d69">Détails du défi</a>
+        <div class="flex items-center m-2">
+            <img
+                src="{{ url('/img/cgi_logo.png') }}"
+                alt="CGI logo"
+                class="relative inline-block object-cover object-center w-12 h-12 rounded-lg"/>
+            <div class="flex flex-col ml-3" >
+                <strong>Défi 1 : </strong>
+                <span>All in sur l'expérience utilisateur</span>
+            </div>
+        </div>
 
-        <details>
-            <summary>Notre implémentation</summary>
+        <a href="https://nuitdelinfo.com/defis/01a231bc-3fea-7c6d-a36e-69908c2c7d69" class="defi-link">Détails du défi</a>
+
+        <details class="[interpolate-size:allow-keywords]
+                details-content:h-0
+                details-content:overflow-hidden
+                details-content:transition-all
+                details-content:transition-discrete
+                details-content:duration-400
+                open:details-content:h-auto">
+            <summary class="defi-summary">Notre implémentation</summary>
             <p>Nous avons choisi d'implémenter un jeu de hasard type casino au sein d'une des inventions de la frise
                 chronologique.
-                Evidemment le jeu est caché au sein des inventions et l'utilisateur doit parcourir les invetions pour
-                trouver celle qui contient le mini jeu.
-                Le mini jeu consiste en :
+                Evidemment le jeu est caché au sein des inventions et l'utilisateur doit parcourir les inventions pour
+                trouver celle qui contient le mini-jeu.
+                Le mini-jeu consiste en :
             </p>
         </details>
 
-        <h3>Débranchez le serveur!</h3>
+        <br>
 
-        <a href="https://nuitdelinfo.com/defis/01a1ef0c-f62a-700e-ba82-d70f0da6c70f">Détails du défi</a>
+        
+        <div class="flex items-center m-2">
+            <img
+                src="{{ url('/img/axopen_logo.png') }}"
+                alt="Axopen logo"
+                class="relative inline-block object-cover object-center w-12 h-12 rounded-lg"/>
+            <div class="flex flex-col ml-3" >
+                <strong>Défi 2 : </strong>
+                <span>Débranchez le serveur!</span>
+            </div>
+        </div>
+
+        <a href="https://nuitdelinfo.com/defis/01a1ef0c-f62a-700e-ba82-d70f0da6c70f" class="defi-link">Détails du défi</a>
 
         <details>
-            <summary>Notre implémentation</summary>
-            <p>Comment on impléme,nte ça bordel ?!
+           <summary class="defi-summary">Notre implémentation</summary>
+            <p>Comment on implémente ça ? (je n'ai pas la réponse, demandez à ma team)
             </p>
         </details>
 
-        <h3>Jour 1 → Dernier jour</h3>
+        <br>
 
-        <a href="https://nuitdelinfo.com/defis/01a22cb7-8fff-70d1-80b1-32f1b9d8f2d3">Détails du défi</a>
+        <div class="flex items-center m-2">
+            <img
+                src="{{ url('/img/flaktgroup_logo.jpg') }}"
+                alt="FlaktGroup logo"
+                class="relative inline-block object-cover object-center w-12 h-12 rounded-lg"/>
+            <div class="flex flex-col ml-3" >
+                <strong>Défi 3 : </strong>
+                <span>Jour 1 → Dernier jour</span>
+            </div>
+        </div>
+
+        <a href="https://nuitdelinfo.com/defis/01a22cb7-8fff-70d1-80b1-32f1b9d8f2d3" class="defi-link">Détails du défi</a>
 
         <details>
-            <summary>Notre implémentation</summary>
+            <summary class="defi-summary">Notre implémentation</summary>
             <p>Pour intégrer de nouvelles inventions à la frise chronologique (et donc au musée), il est nécessaire de créer
                 un compte.
-                La création de compte est validée à la main par un administrateur. Chaque compte utilisateur a un statut
-                parmi une énumération : en attente, en pause, validé, rejeté, en cours de suppression.
-                Par défaut, à la création du compte....
+                La création de compte est validée manuellement par un administrateur. Chaque compte utilisateur a un statut
+                parmi une énumération : en attente, en pause, validé, rejeté, en cours de suppression, le tout en fonction de l'acceptation ou non 
+                par un administrateur.
+                Par défaut, à la création du compte, le statut est "en attente". Une fois le statut à "validé", l'utilisateur peut ajouter des inventions 
+                au musée.
             </p>
         </details>
 
+        <br>
 
-        <h3>Le pingouin prend la page !</h3>
+        <div class="flex items-center m-2">
+            <img
+                src="{{ url('/img/kps_logo.png') }}"
+                alt="KPS logo"
+                class="relative inline-block object-cover object-center w-12 h-12 rounded-lg"/>
+            <div class="flex flex-col ml-3" >
+                <strong>Défi 4 : </strong>
+                <span>Le pingouin prend la page !</span>
+            </div>
+        </div>
 
-        <a href="https://nuitdelinfo.com/defis/01a23610-d89d-7a23-9c3b-57ec4a00a326">Détails du défi</a>
+        <a href="https://nuitdelinfo.com/defis/01a23610-d89d-7a23-9c3b-57ec4a00a326" lass="defi-link">Détails du défi</a>
 
         <details>
-            <summary>Notre implémentation</summary>
+            <summary class="defi-summary">Notre implémentation</summary>
             <p>Je sais pas encore comment on implémente ce truc aled.
             </p>
         </details>
 
-        <h3>Litha Coffee Loading – Faites couler le café, pas les performances !</h3>
+        <br>
 
-        <a href="https://nuitdelinfo.com/defis/01a22be3-cb75-733d-846a-5edcdaae6cfa">Détails du défi</a>
+        <div class="flex items-center m-2">
+            <img
+                src="{{ url('/img/litha_logo.jpg') }}"
+                alt="Litha logo"
+                class="relative inline-block object-cover object-center w-12 h-12 rounded-lg"/>
+            <div class="flex flex-col ml-3" >
+                <strong>Défi 5 : </strong>
+                <span>Litha Coffee Loading – Faites couler le café, pas les performances !</span>
+            </div>
+        </div>
+
+        <a href="https://nuitdelinfo.com/defis/01a22be3-cb75-733d-846a-5edcdaae6cfa" class="defi-link">Détails du défi</a>
 
         <details>
-            <summary>Notre implémentation</summary>
+            <summary class="defi-summary">Notre implémentation</summary>
             <p>Les temps de chargement entre les pages (page 'mon compte', 'administration', etc) déclenchent l'animation de
                 la machine à café.
 
             </p>
         </details>
-        </p>
+        
 
     </section>
 @endsection
