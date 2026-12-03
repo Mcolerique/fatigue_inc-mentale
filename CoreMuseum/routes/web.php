@@ -10,3 +10,14 @@ Route::view('/confidentialite', '')->name('view_confidential');
 
 Route::view('/invention', 'invention.exemple');
 Route::view('/defi', 'defis')->name('view_defis');
+
+Route::view('/invention', 'invention.exemple', [
+    'invention' => (object) [
+        'nom' => 'hihi',
+        'annee' => 2026,
+        'image_ref' => null,
+        'description' => "Première ligne de présentation.\nDeuxième ligne.",
+    ],
+]);
+
+//Route::get('/inventions/{invention}', [InventionController::class, 'detail'])->name('invention_detail');

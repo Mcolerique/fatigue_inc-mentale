@@ -3,24 +3,17 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Invention extends Model
 {
-    /**
-     * L'utilisateur qui a créé l'invention (colonne `createur`).
-     */
-    public function auteur(): BelongsTo
-    {
-        return $this->belongsTo(Myuser::class, 'createur');
-    }
+    protected $primaryKey = 'invention_id';
 
-    /**
-     * Les thèmes (tags) de l'invention.
-     */
-    public function themes(): BelongsToMany
+    public $timestamps = false;
+
+    protected $fillable = ['nom', 'annee', 'image_ref', 'description', 'creator', 'valider'];
+
+    protected function casts(): array
     {
-        return $this->belongsToMany(Theme::class)->withTimestamps();
+        return ['valider' => 'boolean'];
     }
 }
