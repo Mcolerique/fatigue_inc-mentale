@@ -8,10 +8,10 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="flex h-dvh flex-col overflow-hidden overscroll-none">
+<body class="flex h-dvh flex-col overflow-hidden overscroll-none ">
     @include('layouts.header')
 
-    <main class="min-h-0 flex-1 overflow-y-auto overscroll-none bg-white">
+    <main class="min-h-0 flex-1 overflow-y-auto overscroll-none bg-custom-bg-two">
         @section('body')
 
         @show

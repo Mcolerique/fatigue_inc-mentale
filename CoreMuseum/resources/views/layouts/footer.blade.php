@@ -1,5 +1,4 @@
-<footer
-    class="w-full shrink-0 flex flex-col py-3 border rounded-t-2xl bg-custom-bg-one text-custom-font">
+<footer class="w-full shrink-0 flex flex-col py-3  bg-custom-bg-one text-custom-font">
     <nav class="flex flex-row justify-evenly">
         <a href="{{ route('view_mentions') }}">Mentions légales</a>
         <a href="{{ route('view_confidential') }}">Confidentialité</a>
