@@ -9,3 +9,4 @@ Route::get('/', function () {
 Route::view('/contact', 'contact')->name('view_contact');
 Route::view('/mentions', 'mentions')->name('view_mentions');
 Route::view('/confidentialite', '')->name('view_confidential');
+Route::view('/invention', 'invention.exemple');

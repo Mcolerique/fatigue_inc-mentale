@@ -8,7 +8,7 @@
 </head>
 
 {{-- Fond : dégradé midnight-violet -> shadow-grey (charte), texte principal en blanc --}}
-<body class="min-h-screen flex flex-col bg-linear-to-b from-custom-bg-one to-custom-bg-two text-custom-font">
+<body class="min-h-screen flex flex-col bg-radial-[at_25%_25%] to-custom-bg-one from-custom-bg-two text-custom-font">
 
     @include('layouts.header')
 
