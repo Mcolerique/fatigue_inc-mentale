@@ -19,5 +19,10 @@ class ThemesSeeder extends Seeder
         DB::table('themes')->insert(['nom' => 'mecanique']);
         DB::table('themes')->insert(['nom' => 'divers']);
         DB::table('themes')->insert(['nom' => 'litterature']);
+        DB::table('themes')->insert(['nom' => 'jeux vidéos']);
+        DB::table('themes')->insert(['nom' => 'mécanique']);
+        DB::table('themes')->insert(['nom' => 'astronomie']);
+        DB::table('themes')->insert(['nom' => 'traffic d\'etres humains']);
+        DB::table('themes')->insert(['nom' => 'gambling']);
     }
 }
