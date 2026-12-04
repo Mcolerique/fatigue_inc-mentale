@@ -14,9 +14,8 @@ class MyusersSeeder extends Seeder
     public function run(): void
     {
         DB::table('myusers')->updateOrInsert(
-            ['email' => 'admin@gmail.com'],
+            ['identifiant' => 'admin'],
             [
-                'identifiant' => 'admin',
                 'mot_de_passe' => Hash::make('motdepasse'),
                 'date_demande_suppression' => null,
                 'conservation' => 'longue',

@@ -13,7 +13,7 @@ class Myuser extends Authenticatable
     /** @use HasFactory<MyuserFactory> */
     use HasFactory;
 
-    protected $fillable = ['identifiant', 'email', 'mot_de_passe', 'conservation'];
+    protected $fillable = ['identifiant', 'mot_de_passe', 'conservation'];
 
     protected $hidden = ['mot_de_passe'];
 

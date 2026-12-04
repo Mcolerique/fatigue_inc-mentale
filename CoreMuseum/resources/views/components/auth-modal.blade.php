@@ -40,10 +40,10 @@
             @csrf
 
             <label class="flex flex-col gap-1">
-                Email
-                <input type="email" name="email" value="{{ old('email') }}" required autocomplete="email"
+                Identifiant
+                <input type="text" name="identifiant" value="{{ old('identifiant') }}" required autocomplete="username"
                        class="{{ $inputClass }}">
-                @error('email', 'login') <span class="text-sm text-red-400">{{ $message }}</span> @enderror
+                @error('identifiant', 'login') <span class="text-sm text-red-400">{{ $message }}</span> @enderror
             </label>
 
             <label class="flex flex-col gap-1">
@@ -67,13 +67,6 @@
                 <input type="text" name="identifiant" value="{{ old('identifiant') }}" required autocomplete="username"
                        class="{{ $inputClass }}">
                 @error('identifiant', 'register') <span class="text-sm text-red-400">{{ $message }}</span> @enderror
-            </label>
-
-            <label class="flex flex-col gap-1">
-                Email
-                <input type="email" name="email" value="{{ old('email') }}" required autocomplete="email"
-                       class="{{ $inputClass }}">
-                @error('email', 'register') <span class="text-sm text-red-400">{{ $message }}</span> @enderror
             </label>
 
             <label class="flex flex-col gap-1">

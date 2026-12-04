@@ -19,7 +19,6 @@ class MyuserFactory extends Factory
     {
         return [
             'identifiant' => fake()->unique()->userName(),
-            'email' => fake()->unique()->safeEmail(),
             'mot_de_passe' => 'password',
             'conservation' => 'courte',
             'statut' => 'attente',
