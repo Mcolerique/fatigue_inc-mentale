@@ -12,7 +12,7 @@
     class="min-h-screen flex bg-radial-[at_25%_25%] to-custom-bg-one from-custom-bg-two text-custom-fontflex h-dvh flex-col overflow-hidden overscroll-none ">
     @include('layouts.header')
 
-    <main class="min-h-0 flex-1 overflow-y-auto overscroll-none bg-custom-bg-two ">
+    <main class="min-h-0 flex-1 overflow-y-auto overscroll-none">
         @section('body')
 
         @show
