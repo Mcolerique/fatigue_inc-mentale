@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class InventionController extends Controller
@@ -129,14 +130,21 @@ class InventionController extends Controller
     {
         $validated = $request->validated();
 
-        $imageName = $request->file('image')->store('', 'inventions');
+        $imagePath = $request->file('image')->store(Invention::UPLOAD_DIRECTORY, 'public');
 
-        DB::transaction(function () use ($validated, $imageName, $request): void {
+        // Le disque ne lève pas d'exception : sans ce contrôle, l'invention serait créée sans image
+        if ($imagePath === false) {
+            throw ValidationException::withMessages([
+                'image' => "L'image n'a pas pu être enregistrée, réessayez.",
+            ])->errorBag('invention');
+        }
+
+        DB::transaction(function () use ($validated, $imagePath, $request): void {
             $invention = Invention::create([
                 'nom_invention' => $validated['nom_invention'],
                 'date_invention' => $validated['date_invention'],
                 'description' => $validated['description'],
-                'ref_image' => $imageName,
+                'ref_image' => $imagePath,
                 'createur' => $request->user()->id,
                 'validee' => false,
             ]);

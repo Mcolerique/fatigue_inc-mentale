@@ -27,7 +27,7 @@
     <button type="button" x-ref="image" x-on:click="basculer()" x-bind:aria-expanded="open"
         aria-controls="popup-invention-{{ $invention->id }}"
         class="block size-36 cursor-pointer overflow-hidden rounded-full border-4 border-custom-accent-two transition hover:scale-105 hover:border-custom-accent-one focus-visible:border-custom-accent-one focus-visible:outline-none">
-        <img src="{{ asset('img/' . $invention->ref_image) }}" alt="{{ $invention->nom_invention }}"
+        <img src="{{ $invention->image_url }}" alt="{{ $invention->nom_invention }}"
             class="size-full object-cover">
     </button>
 

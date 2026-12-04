@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Storage;
 uses(RefreshDatabase::class);
 
 // Ne jamais toucher aux vraies images de public/img pendant les tests
-beforeEach(fn () => Storage::fake('inventions'));
+beforeEach(fn () => Storage::fake('public'));
 
 /**
  * @param  array<string, mixed>  $attributes
@@ -170,26 +170,36 @@ test('an admin can preview a pending invention', function () {
         ->assertOk();
 });
 
-test('deleting or refusing an invention deletes its image', function (bool $validee, string $route) {
-    Storage::disk('inventions')->put('chaffy.png', 'image');
-    $invention = inventionPourAdmin(['validee' => $validee]);
+test('deleting or refusing an invention deletes its uploaded image', function (bool $validee, string $route) {
+    Storage::disk('public')->put('inventions/grille-pain.png', 'image');
+    $invention = inventionPourAdmin(['validee' => $validee, 'ref_image' => 'inventions/grille-pain.png']);
 
     $this->actingAs(Myuser::factory()->admin()->create())
         ->delete(route($route, $invention));
 
-    Storage::disk('inventions')->assertMissing('chaffy.png');
+    Storage::disk('public')->assertMissing('inventions/grille-pain.png');
 })->with([
     'supprimer' => [true, 'admin.inventions.destroy'],
     'refuser' => [false, 'admin.inventions.refuse'],
 ]);
 
-test('an image shared with another invention is kept', function () {
-    Storage::disk('inventions')->put('chaffy.png', 'image');
-    $invention = inventionPourAdmin(['validee' => true]);
-    inventionPourAdmin(['validee' => true]);
+test('an uploaded image shared with another invention is kept', function () {
+    Storage::disk('public')->put('inventions/grille-pain.png', 'image');
+    $invention = inventionPourAdmin(['validee' => true, 'ref_image' => 'inventions/grille-pain.png']);
+    inventionPourAdmin(['validee' => true, 'ref_image' => 'inventions/grille-pain.png']);
 
     $this->actingAs(Myuser::factory()->admin()->create())
         ->delete(route('admin.inventions.destroy', $invention));
 
-    Storage::disk('inventions')->assertExists('chaffy.png');
+    Storage::disk('public')->assertExists('inventions/grille-pain.png');
+});
+
+test('deleting an invention never deletes a seeder image from public/img', function () {
+    $invention = inventionPourAdmin(['validee' => true, 'ref_image' => 'chaffy.png']);
+
+    $this->actingAs(Myuser::factory()->admin()->create())
+        ->delete(route('admin.inventions.destroy', $invention));
+
+    $this->assertModelMissing($invention);
+    expect(public_path('img/chaffy.png'))->toBeFile();
 });

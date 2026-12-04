@@ -3,7 +3,7 @@
 @section('title', $invention->nom_invention)
 
 @if ($invention->ref_image)
-    @section('image', asset('img/' . $invention->ref_image))
+    @section('image', $invention->image_url)
 @endif
 @section('image_alt', $invention->nom_invention)
 

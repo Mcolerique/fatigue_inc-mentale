@@ -21,18 +21,49 @@ class Invention extends Model
     protected $fillable = ['nom_invention', 'date_invention', 'ref_image', 'description', 'createur', 'validee'];
 
     /**
-     * Supprime l'image de l'invention (disque "inventions" = public/img)
-     * quand l'invention est supprimée, sauf si une autre invention l'utilise encore.
+     * Dossier des images importées par les utilisateurs, sur le disque "public"
+     * (storage/app/public, servi via /storage). Il est hors de public/img, que le
+     * déploiement (rsync --delete) remet à l'identique du dépôt.
+     */
+    public const UPLOAD_DIRECTORY = 'inventions';
+
+    /**
+     * Supprime l'image importée quand l'invention est supprimée, sauf si une autre
+     * invention l'utilise encore. Les images du seeder (public/img) ne sont jamais
+     * supprimées : elles font partie du dépôt.
      */
     protected static function booted(): void
     {
         static::deleted(function (Invention $invention): void {
+            if (! $invention->hasUploadedImage()) {
+                return;
+            }
+
             $imageStillUsed = static::where('ref_image', $invention->ref_image)->exists();
 
-            if ($invention->ref_image && ! $imageStillUsed) {
-                Storage::disk('inventions')->delete($invention->ref_image);
+            if (! $imageStillUsed) {
+                Storage::disk('public')->delete($invention->ref_image);
             }
         });
+    }
+
+    /**
+     * Vrai si l'image a été importée depuis le site (et non fournie par le seeder).
+     */
+    public function hasUploadedImage(): bool
+    {
+        return str_starts_with((string) $this->ref_image, self::UPLOAD_DIRECTORY.'/');
+    }
+
+    /**
+     * URL publique de l'image : /storage/inventions/... pour une image importée,
+     * /img/... pour une image du seeder.
+     */
+    protected function imageUrl(): Attribute
+    {
+        return Attribute::get(fn (): string => $this->hasUploadedImage()
+            ? asset('storage/'.$this->ref_image)
+            : asset('img/'.$this->ref_image));
     }
 
     protected function casts(): array
