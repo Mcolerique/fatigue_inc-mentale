@@ -38,20 +38,20 @@ class InventionSeeder extends Seeder
 
         DB::table('inventions')->insert(['id' => 13, 'nom_invention' => 'Première base civile sur la Lune', 'date_invention' => 2038, 'ref_image' => 'colonisation-lune.png', 'description' => "Mais vu qu'on peut aller sur le Soleil, il est beaucoup plus simple d'aller sur la Lune.", 'createur' => null, 'validee' => true]);
 
-        DB::table('inventions')->insert(['id' => 14, 'nom_invention' => '1er livre de développement personnel pour IA', 'date_invention' => 2039, 'ref_image' => 'chaffy.png', 'description' => "Maintenant qu'elles ont pris une place à part entière dans la société, elles ont aussi besoin de protéger leur santé mentale.", 'createur' => null, 'validee' => true]);
+        DB::table('inventions')->insert(['id' => 14, 'nom_invention' => '1er livre de développement personnel pour IA', 'date_invention' => 2039, 'ref_image' => 'Développement-personnel.png', 'description' => "Maintenant qu'elles ont pris une place à part entière dans la société, elles ont aussi besoin de protéger leur santé mentale.", 'createur' => null, 'validee' => true]);
 
-        DB::table('inventions')->insert(['id' => 15, 'nom_invention' => 'Linux 3 (oui, on force)', 'date_invention' => 2040, 'ref_image' => 'chaffy.png', 'description' => "Il n'y a pas grand-chose : juste un mec qui a mis un skin sur Ubuntu et l'a appelé Linux 3.", 'createur' => null, 'validee' => true]);
+        DB::table('inventions')->insert(['id' => 15, 'nom_invention' => 'Linux 3 (oui, on force)', 'date_invention' => 2040, 'ref_image' => 'Linux-3.jpeg', 'description' => "Il n'y a pas grand-chose : juste un mec qui a mis un skin sur Ubuntu et l'a appelé Linux 3.", 'createur' => null, 'validee' => true]);
 
-        DB::table('inventions')->insert(['id' => 16, 'nom_invention' => 'Titanfall 3', 'date_invention' => 2041, 'ref_image' => 'chaffy.png', 'description' => 'Un gars trop fan de Titanfall 2 a passé 25 ans à développer Titanfall 3. Résultat : 67 ventes, le plus gros flop de la semaine.', 'createur' => null, 'validee' => true]);
+        DB::table('inventions')->insert(['id' => 16, 'nom_invention' => 'Titanfall 3', 'date_invention' => 2041, 'ref_image' => 'Titanfall-3.jpeg', 'description' => 'Un gars trop fan de Titanfall 2 a passé 25 ans à développer Titanfall 3. Résultat : 67 ventes, le plus gros flop de la semaine.', 'createur' => null, 'validee' => true]);
 
-        DB::table('inventions')->insert(['id' => 17, 'nom_invention' => 'NerveGear', 'date_invention' => 2042, 'ref_image' => 'chaffy.png', 'description' => 'Le futur du jeu vidéo. Pas de piège cette fois-ci : vous pourrez vous déconnecter quand vous voudrez.', 'createur' => null, 'validee' => true]);
+        DB::table('inventions')->insert(['id' => 17, 'nom_invention' => 'NerveGear', 'date_invention' => 2042, 'ref_image' => 'Nerve-gear.png', 'description' => 'Le futur du jeu vidéo. Pas de piège cette fois-ci : vous pourrez vous déconnecter quand vous voudrez.', 'createur' => null, 'validee' => true]);
 
-        DB::table('inventions')->insert(['id' => 18, 'nom_invention' => 'Livraison de bébés à domicile', 'date_invention' => 2043, 'ref_image' => 'chaffy.png', 'description' => 'Pour les gens qui veulent des enfants mais qui ont un trop gros rab de capotes capcode.', 'createur' => null, 'validee' => true]);
+        DB::table('inventions')->insert(['id' => 18, 'nom_invention' => 'Livraison de bébés à domicile', 'date_invention' => 2043, 'ref_image' => 'bebe.jpg', 'description' => 'Pour les gens qui veulent des enfants mais qui ont un trop gros rab de capotes capcode.', 'createur' => null, 'validee' => true]);
 
-        DB::table('inventions')->insert(['id' => 19, 'nom_invention' => "L'humain pour les nuls", 'date_invention' => 2044, 'ref_image' => 'chaffy.png', 'description' => "L'IA a besoin d'aide pour nous comprendre, donc une maison d'édition a décidé de l'aider.", 'createur' => null, 'validee' => true]);
+        DB::table('inventions')->insert(['id' => 19, 'nom_invention' => "L'humain pour les nuls", 'date_invention' => 2044, 'ref_image' => 'humain-pour-les-nuls.png', 'description' => "L'IA a besoin d'aide pour nous comprendre, donc une maison d'édition a décidé de l'aider.", 'createur' => null, 'validee' => true]);
 
-        DB::table('inventions')->insert(['id' => 20, 'nom_invention' => 'Potion de soin', 'date_invention' => 2045, 'ref_image' => 'chaffy.png', 'description' => "Pour remplacer les médecins et l'hôpital, l'IA a créé une potion de soin capable de tout soigner (détruisant au passage plein d'emplois dans la santé et la recherche).", 'createur' => null, 'validee' => true]);
+        DB::table('inventions')->insert(['id' => 20, 'nom_invention' => 'Potion de soin', 'date_invention' => 2045, 'ref_image' => 'Popo-de-soin.png', 'description' => "Pour remplacer les médecins et l'hôpital, l'IA a créé une potion de soin capable de tout soigner (détruisant au passage plein d'emplois dans la santé et la recherche).", 'createur' => null, 'validee' => true]);
 
-        DB::table('inventions')->insert(['id' => 21, 'nom_invention' => 'Balatro 2', 'date_invention' => 2046, 'ref_image' => 'chaffy.png', 'description' => 'Juste trop bien comme jeu.', 'createur' => null, 'validee' => true]);
+        DB::table('inventions')->insert(['id' => 21, 'nom_invention' => 'Balatro 2', 'date_invention' => 2046, 'ref_image' => 'Balatrotro.png', 'description' => 'Juste trop bien comme jeu.', 'createur' => null, 'validee' => true]);
     }
 }
