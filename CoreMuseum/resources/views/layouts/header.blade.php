@@ -3,7 +3,7 @@
 
         {{-- Logo + titre --}}
         <a x-on:click="count++" class="size-14 flex items-center gap-4 ">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo du Musée Incrémental"
+            <img src="{{ asset('img/logo.png') }}" alt="Logo du Musée Incrémental"
                 class="h-15 w-30 object-contain mask-radial-farthest-corner">
             <h1 class="text-lg font-semibold tracking-tight  sm:text-xl">
                 Musée Incrémental
