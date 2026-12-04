@@ -1,10 +1,30 @@
 @props(['invention', 'above' => true])
 
-{{-- Image d'une invention sur la frise, avec sa popup (nom + lien vers le détail) --}}
-<div x-data="{ open: false }" x-on:keydown.escape.window="open = false" x-on:click.outside="open = false"
-    class="relative">
+{{--
+    Image d'une invention sur la frise, avec sa popup (nom + lien vers le détail).
+    La popup est en position fixe pour ne pas être coupée par la zone qui défile
+    et pouvoir passer par-dessus le header et le footer.
+--}}
+<div x-data="{
+    open: false,
+    top: 0,
+    left: 0,
+    placer() {
+        const rect = this.$refs.image.getBoundingClientRect();
+        {{-- Demi-largeur de la popup (w-60 = 240px) + 8px de marge avec le bord de l'écran --}}
+        const demiLargeur = 120 + 8;
+        const centre = rect.left + rect.width / 2;
+        this.left = Math.min(Math.max(centre, demiLargeur), window.innerWidth - demiLargeur);
+        this.top = {{ $above ? 'rect.top - 12' : 'rect.bottom + 12' }};
+    },
+    basculer() {
+        this.placer();
+        this.open = !this.open;
+    },
+}" x-on:keydown.escape.window="open = false" x-on:click.outside="open = false"
+    x-on:scroll.window.capture="open && placer()" x-on:resize.window="open && placer()" class="relative">
 
-    <button type="button" x-on:click="open = !open" x-bind:aria-expanded="open"
+    <button type="button" x-ref="image" x-on:click="basculer()" x-bind:aria-expanded="open"
         aria-controls="popup-invention-{{ $invention->id }}"
         class="block size-36 cursor-pointer overflow-hidden rounded-full border-4 border-custom-accent-two transition hover:scale-105 hover:border-custom-accent-one focus-visible:border-custom-accent-one focus-visible:outline-none">
         <img src="{{ asset('img/' . $invention->ref_image) }}" alt="{{ $invention->nom_invention }}"
@@ -12,10 +32,9 @@
     </button>
 
     <div id="popup-invention-{{ $invention->id }}" x-cloak x-show="open" x-transition
-        @class([
-            'absolute left-1/2 z-30 w-60 -translate-x-1/2 rounded-lg border border-custom-accent-two bg-custom-bg-one p-4 text-center text-custom-font shadow-xl',
-            'bottom-full mb-3' => $above,
-            'top-full mt-3' => !$above,
+        x-bind:style="`top: ${top}px; left: ${left}px`" @class([
+            'fixed z-60 w-60 -translate-x-1/2 rounded-lg border border-custom-accent-two bg-custom-bg-one p-4 text-center text-custom-font shadow-xl',
+            '-translate-y-full' => $above,
         ])>
         <p class="mb-3 font-semibold">{{ $invention->nom_invention }}</p>
         <a href="{{ route('invention_detail', $invention) }}"
