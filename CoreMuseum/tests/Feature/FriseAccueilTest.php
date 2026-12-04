@@ -1,0 +1,50 @@
+<?php
+
+use App\Models\Invention;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
+
+/**
+ * @param  array<string, mixed>  $attributes
+ */
+function creerInvention(array $attributes = []): Invention
+{
+    return Invention::create([
+        'nom_invention' => 'Invention test',
+        'date_invention' => '2030-01-01',
+        'ref_image' => 'chaffy.png',
+        'description' => 'Une description',
+        'createur' => null,
+        'validee' => true,
+        ...$attributes,
+    ]);
+}
+
+test('la frise affiche l image, le nom et le lien de chaque invention validée', function () {
+    $invention = creerInvention(['nom_invention' => 'Voiture volante']);
+
+    $this->get(route('invention_accueil'))
+        ->assertOk()
+        ->assertSee('Voiture volante')
+        ->assertSee(asset('img/chaffy.png'), false)
+        ->assertSee(route('invention_detail', $invention), false);
+});
+
+test('la frise n affiche pas les inventions non validées', function () {
+    creerInvention(['nom_invention' => 'Invention secrète', 'validee' => false]);
+
+    $this->get(route('invention_accueil'))
+        ->assertOk()
+        ->assertDontSee('Invention secrète')
+        ->assertSee('inventions à vous montrer');
+});
+
+test('la frise trie les inventions par date', function () {
+    creerInvention(['nom_invention' => 'Plus récente', 'date_invention' => '2040-01-01']);
+    creerInvention(['nom_invention' => 'Plus ancienne', 'date_invention' => '2025-01-01']);
+
+    $this->get(route('invention_accueil'))
+        ->assertOk()
+        ->assertSeeInOrder(['Plus ancienne', 'Plus récente']);
+});

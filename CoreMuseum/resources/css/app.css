@@ -38,3 +38,7 @@
 .defi-details p {
     @apply text-justify hyphens-auto;
 }
+/* Cache les éléments Alpine avant son initialisation (popups de la frise) */
+[x-cloak] {
+    display: none !important;
+}

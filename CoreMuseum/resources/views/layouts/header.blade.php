@@ -14,7 +14,7 @@
         {{-- Navigation + bouton --}}
         <div class="flex items-center gap-2 sm:gap-6">
             <nav class="flex items-center gap-1">
-                <a href="{{ route('view_accueil') }}"
+                <a href="{{ route('invention_accueil') }}"
                     class="font-semibold rounded-md px-4 py-4 text-sm transition hover:bg-custom-bg-two: hover:bg-custom-accent-one hover:text-custom-bg-two">
                     Accueil
                 </a>
