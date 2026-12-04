@@ -19,6 +19,10 @@
     </main>
 
     @include('layouts.footer')
+
+    @guest
+        <x-auth-modal />
+    @endguest
 </body>
 
 </html>

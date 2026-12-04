@@ -17,9 +17,9 @@ return new class extends Migration
             $table->text('mot_de_passe');
             $table->string('email')->unique();
             $table->timestamp('date_demande_suppression')->nullable();
-            $table->enum('conservation',['courte','longue']);
-            $table->enum('role',['admin','user']);
-            $table->enum('statut',['valide','refuse','pause','attente','suppression']);
+            $table->enum('conservation', ['courte', 'longue']);
+            $table->enum('statut', ['valide', 'refuse', 'pause', 'attente', 'suppression'])->default('attente');
+            $table->enum('role', ['admin', 'user'])->default('user');
             $table->timestamps();
         });
     }
