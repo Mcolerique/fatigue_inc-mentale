@@ -13,6 +13,7 @@
             const HITBOX_PAD = 6;     // tolérance : la zone de collision est un peu plus petite que le logo
             const START_DELAY = 800;  // ms avant le départ, le temps que les cartes se placent
             const GAP = 24;           // = pb-6 / pt-6
+            const DELAI_OUVERTURE_INVENTION = 1000; // ms entre la collision et l'ouverture de la page de l'invention
 
             let g = null;             // état de la partie en cours (hors réactivité Alpine, mis à jour à chaque frame)
             let messageTimer = null;
@@ -153,7 +154,7 @@
                         if (r.left > p.right) break; // cette carte et les suivantes sont encore loin
 
                         if (hit.right > r.left && hit.left < r.right && hit.bottom > r.top && hit.top < r.bottom) {
-                            return this.end(false);
+                            return this.end(false, g.cards[i]);
                         }
                         if (i === g.next && r.right < p.left) g.next++;
                     }
@@ -166,7 +167,8 @@
                     g.raf = requestAnimationFrame(t => this.tick(t));
                 },
 
-                end(won) {
+                // obstacle : la carte d'invention percutée (null si la partie se termine autrement)
+                end(won, obstacle = null) {
                     cancelAnimationFrame(g.raf);
                     g = null;
                     this.playing = false;
@@ -177,9 +179,22 @@
                     const diff = Math.abs(after - before).toLocaleString('fr-FR');
                     this.writeScore(after);
 
+                    if (won) {
+                        window.debloquerAchievement('flappy-pingouin');
+                    }
+
                     this.flash(won
                         ? `Bravo ! Score × 5 (+${diff})`
                         : `Perdu ! Score divisé par 2 (−${diff})`);
+
+                    // Ouvre la page de l'invention percutée (URL portée par components/frise-invention),
+                    // après un court délai pour laisser lire le message de défaite.
+                    // Le score est enregistré tout de suite pour ne pas être perdu pendant le changement de page.
+                    if (obstacle?.dataset.inventionUrl) {
+                        try { sessionStorage.setItem('compteur', after); } catch (e) {}
+                        const url = obstacle.dataset.inventionUrl;
+                        setTimeout(() => { window.location.href = url; }, DELAI_OUVERTURE_INVENTION);
+                    }
                 },
 
                 // ---- Clavier : n'importe quelle touche fait « battre des ailes » ----
@@ -220,7 +235,7 @@
 
                 {{-- Le joueur --}}
                 <img x-ref="player" x-show="playing" style="display: none"
-                    src="{{ asset('../../public/img/Tux.png') }}" alt=""
+                    src="{{ asset('img/tux.png') }}" alt=""
                     class="pointer-events-none absolute left-0 top-0 z-20 select-none object-contain mask-radial-farthest-corner will-change-transform">
 
                 @foreach ($inventions as $invention)
