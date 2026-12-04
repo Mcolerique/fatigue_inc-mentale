@@ -29,11 +29,16 @@
                 details-content:duration-400
                 open:details-content:h-auto">
             <summary class="defi-summary">Notre implémentation</summary>
-            <p>Nous avons choisi d'implémenter un jeu de hasard type casino au sein d'une des inventions de la frise
-                chronologique.
-                Evidemment le jeu est caché au sein des inventions et l'utilisateur doit parcourir les inventions pour
-                trouver celle qui contient le mini-jeu.
-                Le mini-jeu consiste en :
+            <p>
+                detail() : vérifie validee ou le rôle admin en session via abort_unless(..., 403) avant de rendre invention.exemple.
+    roulette() : requête Eloquent (where('validee', true)), calcule l'angle par segment (360 / $count), attribue une palette cyclique en évitant la collision premier/dernier quartier, tire l'index gagnant avec random_int(), calcule la rotation finale (6 tours + offset ±35 %) et passe la configuration des multiplicateurs ([0.5, 1, 2]) à la vue.
+    roulette.blade.php :
+    Rendu visuel : conic-gradient généré côté serveur, rotation pilotée par --angle et transition CSS de 6000ms déclenchée via group-has-[input:checked] sur un input type="radio" caché.
+    Logique Alpine (Alpine.data('roulette')) : échange circulaire des coefficients dans setMult() pour conserver la distribution fixe, débit immédiat de stake et gel de locked dans launch(), puis setTimeout(..., 6000) qui appelle finish() pour créditer floor(stake * m * mult) et synchroniser le score via l'événement compteur-set.
+    header (Blade + Alpine) :
+    État et persistance : usineHeader() lit/écrit compteur, usines_musee et rebirths_musee dans sessionStorage, observe count avec $watch() et diffuse compteur-changed et rebirth-changed.
+    Boucle et montée en puissance : setInterval à 1000 ms ajoute prodPerSec() (somme des unités × gain × 0.5 × 1.2^rebirths) ; getCost() applique floor(baseCost * 1.15^qty) ; doRebirth() exige 10^9, réinitialise count et owned, incrémente rebirths et rehausse le multiplicateur global de 1.2×.
+
             </p>
         </details>
 
@@ -55,7 +60,8 @@
 
         <details>
            <summary class="defi-summary">Notre implémentation</summary>
-            <p>Comment on implémente ça ? (je n'ai pas la réponse, demandez à ma team)
+            <p>On s'est incrits car le defi nous interessait. 
+                Cependant on a pas trouvé de moyen "naturel" de l'implementer sur notre site donc on a abandonné.
             </p>
         </details>
 
@@ -83,6 +89,9 @@
                 par un administrateur.
                 Par défaut, à la création du compte, le statut est "en attente". Une fois le statut à "validé", l'utilisateur peut ajouter des inventions 
                 au musée.
+                Avec tab et les fleches directionelles le systeme de gestion de comptes est utilisable au clavier seul.
+                On a implémenté le systeme de compte en utilistant le systeme view,Middleware,Models,Controllers et migrations de laravel, 
+                simplement car on étais a l'aise avec ce framework .
             </p>
         </details>
 
@@ -103,7 +112,8 @@
 
         <details>
             <summary class="defi-summary">Notre implémentation</summary>
-            <p>Je sais pas encore comment on implémente ce truc aled.
+            <p>On c'est dit " c'est facile on le fait en dernier".
+                c'étais pas facile on a pas eu le temps de le faire en dernier.
             </p>
         </details>
 
@@ -125,8 +135,7 @@
         <details>
             <summary class="defi-summary">Notre implémentation</summary>
             <p>Les temps de chargement entre les pages (page 'mon compte', 'administration', etc) déclenchent l'animation de
-                la machine à café.
-
+                la machine à café. On a abandonné quand on a réalisé qu'il fallais faire un packet npm.
             </p>
         </details>
         
