@@ -5,8 +5,12 @@ use App\Models\Myuser;
 use App\Models\Theme;
 use App\StatutCompte;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 
 uses(RefreshDatabase::class);
+
+// Ne jamais toucher aux vraies images de public/img pendant les tests
+beforeEach(fn () => Storage::fake('inventions'));
 
 /**
  * @param  array<string, mixed>  $attributes
@@ -164,4 +168,28 @@ test('an admin can preview a pending invention', function () {
         ->actingAs(Myuser::factory()->admin()->create())
         ->get(route('invention_detail', $invention))
         ->assertOk();
+});
+
+test('deleting or refusing an invention deletes its image', function (bool $validee, string $route) {
+    Storage::disk('inventions')->put('chaffy.png', 'image');
+    $invention = inventionPourAdmin(['validee' => $validee]);
+
+    $this->actingAs(Myuser::factory()->admin()->create())
+        ->delete(route($route, $invention));
+
+    Storage::disk('inventions')->assertMissing('chaffy.png');
+})->with([
+    'supprimer' => [true, 'admin.inventions.destroy'],
+    'refuser' => [false, 'admin.inventions.refuse'],
+]);
+
+test('an image shared with another invention is kept', function () {
+    Storage::disk('inventions')->put('chaffy.png', 'image');
+    $invention = inventionPourAdmin(['validee' => true]);
+    inventionPourAdmin(['validee' => true]);
+
+    $this->actingAs(Myuser::factory()->admin()->create())
+        ->delete(route('admin.inventions.destroy', $invention));
+
+    Storage::disk('inventions')->assertExists('chaffy.png');
 });
