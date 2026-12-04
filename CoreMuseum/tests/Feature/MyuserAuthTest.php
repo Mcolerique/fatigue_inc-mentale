@@ -23,7 +23,7 @@ function registrationData(array $overrides = []): array
 
 test('a guest sees the login button and the closed auth popup', function () {
     $this->withoutVite()
-        ->get(route('view_accueil'))
+        ->get(route('invention_accueil'))
         ->assertOk()
         ->assertSee("\$dispatch('open-auth', 'login')", false)
         ->assertSee(route('login.submit'))
@@ -35,7 +35,7 @@ test('a guest sees the login button and the closed auth popup', function () {
 test('a logged in user sees the account link instead of the login button', function () {
     $this->withoutVite()
         ->actingAs(Myuser::factory()->create())
-        ->get(route('view_accueil'))
+        ->get(route('invention_accueil'))
         ->assertOk()
         ->assertSee(route('account'))
         ->assertSee('Mon compte')
@@ -45,7 +45,7 @@ test('a logged in user sees the account link instead of the login button', funct
 
 test('the auth popup opens on the register tab after a failed registration', function () {
     $this->withoutVite()
-        ->from(route('view_accueil'))
+        ->from(route('invention_accueil'))
         ->followingRedirects()
         ->post(route('register'), registrationData(['email' => 'pas-un-email']))
         ->assertOk()
@@ -126,13 +126,13 @@ test('guests are sent to the login popup when visiting the account page', functi
 test('a logged in user can log out', function () {
     $this->actingAs(Myuser::factory()->create())
         ->post(route('logout'))
-        ->assertRedirect(route('view_accueil'));
+        ->assertRedirect(route('invention_accueil'));
 
     $this->assertGuest();
 });
 
 test('the login route redirects to the home page with the popup open', function () {
     $this->get(route('login'))
-        ->assertRedirect(route('view_accueil'))
+        ->assertRedirect(route('invention_accueil'))
         ->assertSessionHas('openAuth', true);
 });

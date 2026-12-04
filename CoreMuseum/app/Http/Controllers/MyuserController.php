@@ -79,6 +79,6 @@ class MyuserController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('view_accueil');
+        return redirect()->route('invention_accueil');
     }
 }

@@ -3,7 +3,7 @@
 
         {{-- Logo + titre --}}
         <a x-on:click="count++" class="size-14 flex items-center gap-4 ">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo du Musée Incrémental"
+            <img src="{{ asset('img/logo.png') }}" alt="Logo du Musée Incrémental"
                 class="h-15 w-30 object-contain mask-radial-farthest-corner">
             <h1 class="text-lg font-semibold tracking-tight  sm:text-xl">
                 Musée Incrémental
@@ -14,7 +14,7 @@
         {{-- Navigation + bouton --}}
         <div class="flex items-center gap-2 sm:gap-6">
             <nav class="flex items-center gap-1">
-                <a href="{{ route('view_accueil') }}"
+                <a href="{{ route('invention_accueil') }}"
                     class="font-semibold rounded-md px-4 py-4 text-sm transition hover:bg-custom-bg-two: hover:bg-custom-accent-one hover:text-custom-bg-two">
                     Accueil
                 </a>
