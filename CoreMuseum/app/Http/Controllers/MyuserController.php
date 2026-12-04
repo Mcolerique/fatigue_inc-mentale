@@ -31,7 +31,6 @@ class MyuserController extends Controller
         $validated = $request->validateWithBag('register', [
             'identifiant' => ['required', 'string', 'max:50', 'unique:myusers,identifiant'],
             'mot_de_passe' => ['required', 'confirmed', Password::min(8)],
-            'conservation' => ['required', Rule::in(['courte', 'longue'])],
         ]);
 
         $user = Myuser::create($validated);

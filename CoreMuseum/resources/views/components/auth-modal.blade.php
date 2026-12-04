@@ -82,14 +82,6 @@
                        class="{{ $inputClass }}">
             </label>
 
-            <label class="flex flex-col gap-1">
-                Durée de conservation des données
-                <select name="conservation" class="{{ $inputClass }}">
-                    <option value="courte" @selected(old('conservation') === 'courte')>Courte</option>
-                    <option value="longue" @selected(old('conservation') === 'longue')>Longue</option>
-                </select>
-                @error('conservation', 'register') <span class="text-sm text-red-400">{{ $message }}</span> @enderror
-            </label>
 
             <button type="submit" class="rounded-md bg-custom-accent-two py-2 font-medium transition hover:bg-custom-accent-one hover:text-custom-bg-two">
                 Créer mon compte

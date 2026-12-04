@@ -85,9 +85,6 @@
                     <dt class="font-medium text-custom-accent-one">Identifiant</dt>
                     <dd>{{ $user->identifiant }}</dd>
 
-                    <dt class="font-medium text-custom-accent-one">Conservation des données</dt>
-                    <dd>{{ ucfirst($user->conservation) }}</dd>
-
                     <dt class="font-medium text-custom-accent-one">Membre depuis</dt>
                     <dd>{{ $user->created_at?->format('d/m/Y') }}</dd>
                 </dl>

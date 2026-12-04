@@ -37,6 +37,7 @@ class Myuser extends Authenticatable
 
     protected $attributes = [
         'statut' => 'attente',
+        'conservation' => 'courte', // choisie seulement au moment de programmer la fermeture
         'role' => 'user',
     ];
 
