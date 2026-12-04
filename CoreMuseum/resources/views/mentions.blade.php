@@ -7,24 +7,24 @@
  
     <section class="mx-auto max-w-4xl px-4 py-8 border-2 rounded-sm border-white text-white">
  
-        <h2 class="text-xl font-bold mb-2">Éditeur du site</h2>
+        <h2 class="text-xl font-bold mb-2">Sommeil incrémental</h2>
         <p class="mb-6">
-            Ce site est édité par l'équipe [NOM DE VOTRE ÉQUIPE], dans le cadre de la Nuit de l'Info [ANNÉE],
-            avec le soutien de [VOTRE IUT / UNIVERSITÉ].<br>
-            Adresse : [ADRESSE POSTALE]<br>
-            Contact : [ADRESSE E-MAIL]
+            Ce site est édité par l'équipe SOMMEIL INCREMENTAL, dans le cadre de la Nuit de l'Info 2026,
+            avec le soutien de L'iut robert shumann.<br>
+            Adresse : neuhof <br>
+            Contact : contact@gmail.com
         </p>
  
         <h2 class="text-xl font-bold mb-2">Directeur de la publication</h2>
         <p class="mb-6">
-            [PRÉNOM NOM], membre de l'équipe [NOM DE VOTRE ÉQUIPE].
+             membre de l'équipe Fatigue Incrémentale.
         </p>
  
         <h2 class="text-xl font-bold mb-2">Hébergeur</h2>
         <p class="mb-6">
-            Le site est hébergé par [NOM DE L'HÉBERGEUR].<br>
-            Adresse : [ADRESSE DE L'HÉBERGEUR]<br>
-            Téléphone : [NUMÉRO DE TÉLÉPHONE]
+            Le site est hébergé par guillaume.<br>
+            Adresse : chez guillaume<br>
+            Téléphone : 0606060606
         </p>
  
         <h2 class="text-xl font-bold mb-2">Propriété intellectuelle</h2>
@@ -34,13 +34,12 @@
         <p class="mb-6">
             Les logos des partenaires (CGI, Axopen, FlaktGroup, KPS, Litha) appartiennent à leurs propriétaires
             respectifs et sont utilisés uniquement pour présenter les défis de la Nuit de l'Info.
-            L'image du pingouin provient de [SOURCE ET LICENCE DE L'IMAGE].
+            L'image du pingouin provient de jsp lol.
         </p>
  
         <h2 class="text-xl font-bold mb-2">Crédits</h2>
         <p class="mb-6">
-            Ce site a été réalisé avec Laravel et Tailwind CSS. [AJOUTEZ ICI LES AUTRES IMAGES, POLICES OU
-            BIBLIOTHÈQUES UTILISÉES.]
+            Ce site a été réalisé avec Laravel et Tailwind CSS. 
         </p>
  
         <h2 class="text-xl font-bold mb-2">Responsabilité</h2>
