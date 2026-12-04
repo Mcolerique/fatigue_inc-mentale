@@ -12,8 +12,8 @@
 
         <h2 class="text-xl font-bold mb-2">Responsable du traitement</h2>
         <p class="mb-6">
-            Les données collectées sur ce site sont gérées par l'équipe Fatigue incrémentale.<br>
-            Contact : contact@gmail.com
+            Les données collectées sur ce site sont gérées par l'équipe Fatigue Incrémentale.<br>
+            Contact : guillaume.niederlander@etu.unistra.fr
         </p>
 
         <h2 class="text-xl font-bold mb-2">Données collectées</h2>
@@ -22,7 +22,7 @@
         </p>
         <ul class="list-disc ml-6 mb-6">
             <li>votre nom ou pseudo : tkt;</li>
-            <li>votre adresse e-mail : contact@gmail.com ;</li>
+            <li>votre adresse e-mail : on la collecte pas;</li>
             <li>votre mot de passe, enregistré sous forme chiffrée (nous ne pouvons pas le lire) ;</li>
             <li>le statut de votre compte (en attente, en pause, validé, rejeté, en cours de suppression) ;</li>
             <li>les inventions que vous ajoutez au musée.</li>
@@ -57,7 +57,7 @@
 
         <h2 class="text-xl font-bold mb-2">Hébergement des données</h2>
         <p>
-            Les données sont hébergées par guillaume, dont les coordonnées figurent dans les
+            Les données sont hébergées par Guillaume, dont les coordonnées figurent dans les
             <a href="{{ url('/mentions-legales') }}" class="defi-link">mentions légales</a>.
         </p>
 
