@@ -1,4 +1,4 @@
-@props(['pendingUsers', 'pendingInventions', 'validatedInventions', 'themes', 'activeTab'])
+@props(['pendingUsers', 'scheduledClosures', 'pendingInventions', 'validatedInventions', 'themes', 'activeTab'])
 
 @php
     $tabs = [
@@ -6,6 +6,7 @@
         'inventions' => ['Inventions en attente', $pendingInventions->count()],
         'suppression' => ['Supprimer une invention', null],
         'themes' => ['Thèmes', null],
+        'fermetures' => ['Fermetures programmées', $scheduledClosures->count()],
     ];
     $buttonBase = 'rounded-md px-3 py-1 text-sm font-medium transition';
 @endphp
@@ -131,5 +132,38 @@
                 <p class="text-sm">Aucun thème pour l'instant.</p>
             @endforelse
         </div>
+    </div>
+
+    {{-- Fermetures de comptes programmées --}}
+    <div x-show="tab === 'fermetures'" @if ($activeTab !== 'fermetures') x-cloak @endif>
+        @if ($scheduledClosures->isEmpty())
+            <p class="text-sm">Aucune fermeture de compte programmée.</p>
+        @else
+            <table class="w-full text-left text-sm">
+                <caption class="sr-only">Comptes dont la fermeture est programmée, par échéance</caption>
+                <thead>
+                    <tr class="border-b border-custom-accent-two">
+                        <th scope="col" class="py-2">Identifiant</th>
+                        <th scope="col" class="py-2">Demandée le</th>
+                        <th scope="col" class="py-2">Conservation</th>
+                        <th scope="col" class="py-2">Fermeture le</th>
+                        <th scope="col" class="py-2">Rappel</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($scheduledClosures as $closure)
+                        <tr class="border-b border-custom-accent-two/50 last:border-0">
+                            <th scope="row" class="py-2 font-semibold">{{ $closure->identifiant }}</th>
+                            <td class="py-2">{{ $closure->date_demande_suppression?->format('d/m/Y') }}</td>
+                            <td class="py-2">{{ ucfirst($closure->conservation) }}</td>
+                            <td class="py-2">{{ $closure->date_fermeture->format('d/m/Y') }}</td>
+                            <td class="py-2">
+                                {{ $closure->rappel_fermeture_envoye_le ? 'Envoyé le '.$closure->rappel_fermeture_envoye_le->format('d/m/Y') : 'À venir' }}
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        @endif
     </div>
 </section>

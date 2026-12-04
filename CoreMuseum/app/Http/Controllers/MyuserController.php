@@ -84,6 +84,7 @@ class MyuserController extends Controller
         $data = [
             'user' => $user,
             'themes' => Theme::orderBy('nom')->get(),
+            'notifications' => $user->unreadNotifications()->latest()->get(),
             'myPendingInventions' => $user->inventions()
                 ->where('validee', false)
                 ->with('themes')
@@ -94,6 +95,7 @@ class MyuserController extends Controller
         if ($user->isAdmin()) {
             $data += [
                 'pendingUsers' => Myuser::where('statut', StatutCompte::Attente)->orderBy('created_at')->get(),
+                'scheduledClosures' => Myuser::closureScheduled()->orderBy('date_fermeture')->get(),
                 'pendingInventions' => Invention::where('validee', false)->orderBy('id')->get(),
                 'validatedInventions' => Invention::where('validee', true)->orderBy('date_invention')->get(),
                 'activeTab' => in_array($request->query('onglet'), AdminController::TABS, true)
@@ -102,7 +104,40 @@ class MyuserController extends Controller
             ];
         }
 
+        // Les rappels sont affichés une fois puis marqués comme lus
+        $user->unreadNotifications->markAsRead();
+
         return view('account', $data);
+    }
+
+    /**
+     * Programme la fermeture du compte : l'échéance dépend de la durée de conservation choisie.
+     * Le mot de passe est demandé pour éviter une fermeture par erreur.
+     */
+    public function scheduleClosure(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+        abort_if($user->hasScheduledClosure(), 409);
+
+        $validated = $request->validateWithBag('fermeture', [
+            'conservation' => ['required', Rule::in(array_keys(Myuser::DELAIS_CONSERVATION))],
+            'mot_de_passe' => ['required', 'current_password'],
+        ]);
+
+        $user->scheduleClosure($validated['conservation']);
+
+        return redirect()->route('account')
+            ->with('status', 'La fermeture de votre compte est programmée pour le '.$user->date_fermeture->format('d/m/Y').'.');
+    }
+
+    public function cancelClosure(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+        abort_unless($user->hasScheduledClosure(), 409);
+
+        $user->cancelClosure();
+
+        return redirect()->route('account')->with('status', 'La fermeture de votre compte a été annulée.');
     }
 
     public function logout(Request $request): RedirectResponse

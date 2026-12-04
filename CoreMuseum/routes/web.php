@@ -30,6 +30,8 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/mon-compte', [MyuserController::class, 'account'])->name('account');
     Route::post('/mon-compte/inventions', [InventionController::class, 'store'])->name('account.inventions.store');
+    Route::post('/mon-compte/fermeture', [MyuserController::class, 'scheduleClosure'])->name('account.closure.schedule');
+    Route::delete('/mon-compte/fermeture', [MyuserController::class, 'cancelClosure'])->name('account.closure.cancel');
     Route::post('/deconnexion', [MyuserController::class, 'logout'])->name('logout');
 });
 

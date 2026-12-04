@@ -16,11 +16,23 @@
         <h1 class="text-2xl font-bold">Mon compte</h1>
 
         @if (session('status'))
-            <p class="rounded-md bg-green-700 px-4 py-2">{{ session('status') }}</p>
+            <p role="status" class="rounded-md bg-green-700 px-4 py-2">{{ session('status') }}</p>
+        @endif
+
+        @if ($notifications->isNotEmpty())
+            <section role="alert" aria-labelledby="notifications-title"
+                     class="rounded-xl border-2 border-amber-500 bg-amber-500/10 p-4">
+                <h2 id="notifications-title" class="mb-2 font-semibold">Rappels</h2>
+                <ul class="flex list-disc flex-col gap-1 pl-5">
+                    @foreach ($notifications as $notification)
+                        <li>{{ $notification->data['message'] }}</li>
+                    @endforeach
+                </ul>
+            </section>
         @endif
 
         @if ($user->isAdmin())
-            <x-admin-panel :pending-users="$pendingUsers" :pending-inventions="$pendingInventions"
+            <x-admin-panel :pending-users="$pendingUsers" :scheduled-closures="$scheduledClosures" :pending-inventions="$pendingInventions"
                 :validated-inventions="$validatedInventions" :themes="$themes" :active-tab="$activeTab" />
         @endif
 
@@ -45,6 +57,26 @@
                     {{ $user->statut->label() }}
                 </span>
                 <p class="mt-3 text-sm">{{ $user->statut->description() }}</p>
+
+                @if ($user->hasScheduledClosure())
+                    <p class="mt-3">
+                        Fermeture définitive prévue le
+                        <strong><time datetime="{{ $user->date_fermeture->toDateString() }}">{{ $user->date_fermeture->format('d/m/Y') }}</time></strong>
+                        (conservation {{ $user->conservation }}, demande faite le {{ $user->date_demande_suppression->format('d/m/Y') }}).
+                    </p>
+                    <p class="mt-1 text-sm">
+                        Un rappel vous sera affiché ici {{ App\Models\Myuser::JOURS_RAPPEL_AVANT_FERMETURE }} jours avant la fermeture.
+                        D'ici là, vous pouvez changer d'avis.
+                    </p>
+                    <form method="POST" action="{{ route('account.closure.cancel') }}" class="mt-4">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit"
+                            class="rounded-md bg-green-700 px-4 py-2 font-medium text-white transition hover:bg-green-600">
+                            Annuler la fermeture
+                        </button>
+                    </form>
+                @endif
             </section>
 
             <section class="{{ $cardClass }}">
@@ -60,6 +92,48 @@
                     <dd>{{ $user->created_at?->format('d/m/Y') }}</dd>
                 </dl>
             </section>
+
+            @unless ($user->hasScheduledClosure())
+                <section class="{{ $cardClass }}" aria-labelledby="closure-title">
+                    <h2 id="closure-title" class="mb-3 text-lg font-semibold">Fermer mon compte</h2>
+                    <p class="mb-4 text-sm">
+                        La fermeture est programmée : votre compte reste ouvert jusqu'à l'échéance, vous recevez un rappel
+                        {{ App\Models\Myuser::JOURS_RAPPEL_AVANT_FERMETURE }} jours avant, et vous pouvez annuler à tout moment d'ici là.
+                        À l'échéance, votre compte est supprimé ; vos inventions publiées restent au musée sans votre identifiant.
+                    </p>
+
+                    <form method="POST" action="{{ route('account.closure.schedule') }}" class="flex flex-col gap-4">
+                        @csrf
+
+                        <fieldset class="flex flex-col gap-2" @error('conservation', 'fermeture') aria-describedby="closure-conservation-error" @enderror>
+                            <legend class="mb-1 font-medium">Durée de conservation avant la fermeture définitive</legend>
+                            @foreach (App\Models\Myuser::DELAIS_CONSERVATION as $conservation => $days)
+                                <label class="flex items-center gap-2">
+                                    <input type="radio" name="conservation" value="{{ $conservation }}"
+                                           @checked(old('conservation', $user->conservation) === $conservation)
+                                           class="size-4 accent-custom-accent-one">
+                                    {{ $conservation === 'courte' ? 'Standard' : 'Longue' }} : {{ $days }} jours
+                                    (fermeture le {{ now()->addDays($days)->format('d/m/Y') }})
+                                </label>
+                            @endforeach
+                            @error('conservation', 'fermeture') <span id="closure-conservation-error" class="text-sm text-red-300">{{ $message }}</span> @enderror
+                        </fieldset>
+
+                        <label class="flex flex-col gap-1">
+                            Confirmez avec votre mot de passe
+                            <input type="password" name="mot_de_passe" required autocomplete="current-password"
+                                   @error('mot_de_passe', 'fermeture') aria-invalid="true" aria-describedby="closure-password-error" @enderror
+                                   class="{{ $inputClass }}">
+                            @error('mot_de_passe', 'fermeture') <span id="closure-password-error" class="text-sm text-red-300">{{ $message }}</span> @enderror
+                        </label>
+
+                        <button type="submit"
+                            class="self-start rounded-md bg-red-700 px-4 py-2 font-medium text-white transition hover:bg-red-600">
+                            Programmer la fermeture
+                        </button>
+                    </form>
+                </section>
+            @endunless
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
