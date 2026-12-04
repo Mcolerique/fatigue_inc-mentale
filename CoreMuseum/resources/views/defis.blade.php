@@ -117,12 +117,31 @@
             </div>
         </div>
 
-        <a href="https://nuitdelinfo.com/defis/01a23610-d89d-7a23-9c3b-57ec4a00a326" lass="defi-link">Détails du défi</a>
+        <a href="https://nuitdelinfo.com/defis/01a23610-d89d-7a23-9c3b-57ec4a00a326" class="defi-link">Détails du défi</a>
 
         <details>
             <summary class="defi-summary">Notre implémentation</summary>
-            <p>On c'est dit " c'est facile on le fait en dernier".
-                c'étais pas facile on a pas eu le temps de le faire en dernier.
+            <p>Le jeu se joue directement sur la page d'accueil, au cœur du musée : la frise chronologique devient
+                un niveau de « Flappy Pingu ». Le bouton « 🎮 Jouer » apparaît dès que le visiteur a marqué son premier
+                point en cliquant sur le titre du musée. Pingu, la mascotte de KPS, s'envole alors depuis le début de
+                la frise : il avance tout seul, retombe avec la gravité, et chaque appui sur une touche (espace, Entrée,
+                flèches…) lui fait battre des ailes.
+            </p>
+            <p class="mt-2">
+                Aucun élément n'a été dessiné pour le jeu : ce sont les éléments HTML de la page qui sont détournés.
+                Les cartes des inventions, qui sont d'habitude des boutons ouvrant une popup, deviennent les obstacles.
+                Au lancement, elles se décalent au hasard vers le haut ou le bas grâce à une variable CSS animée, et les
+                collisions sont calculées directement sur leur position réelle à l'écran (getBoundingClientRect).
+                Le conteneur qui fait défiler la frise sert de caméra et suit Pingu, le haut de la page fait office de
+                plafond, et le vide sous la frise fait perdre la partie. Le compteur du header devient l'enjeu de la
+                partie : arriver au bout de la frise multiplie le score par 5, tomber ou percuter une invention le divise
+                par 2.
+            </p>
+            <p class="mt-2">
+                Percuter une invention n'est pas qu'un échec : une seconde plus tard, sa page s'ouvre, l'obstacle devient
+                une porte vers le musée. Gagner une partie débloque aussi l'achievement « Les pingouins volent ». Le jeu
+                est écrit avec Alpine.js : une boucle requestAnimationFrame gère la physique (gravité, impulsion,
+                vitesse maximale de chute), avec une zone de collision un peu plus petite que Pingu pour rester juste.
             </p>
         </details>
 
