@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\Storage;
 
 class Invention extends Model
 {
@@ -16,6 +17,21 @@ class Invention extends Model
     public $timestamps = false;
 
     protected $fillable = ['nom_invention', 'date_invention', 'ref_image', 'description', 'createur', 'validee'];
+
+    /**
+     * Supprime l'image de l'invention (disque "inventions" = public/img)
+     * quand l'invention est supprimée, sauf si une autre invention l'utilise encore.
+     */
+    protected static function booted(): void
+    {
+        static::deleted(function (Invention $invention): void {
+            $imageStillUsed = static::where('ref_image', $invention->ref_image)->exists();
+
+            if ($invention->ref_image && ! $imageStillUsed) {
+                Storage::disk('inventions')->delete($invention->ref_image);
+            }
+        });
+    }
 
     protected function casts(): array
     {
