@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Invention;
 use App\Models\Myuser;
+use App\Models\Theme;
+use App\StatutCompte;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -62,15 +65,36 @@ class MyuserController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
+        // Un administrateur arrive directement sur son panneau (dans "Mon compte")
+        if ($user->isAdmin()) {
+            return redirect()->route('account');
+        }
+
         return redirect()->intended(url()->previous());
     }
 
     /**
      * Page "Mon compte" : informations et statut d'acceptation.
+     * Pour un administrateur, ajoute les données du panneau d'administration.
      */
     public function account(Request $request): View
     {
-        return view('account', ['user' => $request->user()]);
+        $user = $request->user();
+
+        if (! $user->isAdmin()) {
+            return view('account', ['user' => $user]);
+        }
+
+        return view('account', [
+            'user' => $user,
+            'pendingUsers' => Myuser::where('statut', StatutCompte::Attente)->orderBy('created_at')->get(),
+            'pendingInventions' => Invention::where('validee', false)->orderBy('id')->get(),
+            'validatedInventions' => Invention::where('validee', true)->orderBy('date_invention')->get(),
+            'themes' => Theme::orderBy('nom')->get(),
+            'activeTab' => in_array($request->query('onglet'), AdminController::TABS, true)
+                ? $request->query('onglet')
+                : AdminController::TABS[0],
+        ]);
     }
 
     public function logout(Request $request): RedirectResponse

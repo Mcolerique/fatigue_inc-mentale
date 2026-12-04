@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             MyusersSeeder::class,
             InventionSeeder::class,
+            ThemesSeeder::class,
         ]);
     }
 }

@@ -9,6 +9,11 @@
             <p class="rounded-md bg-green-700 px-4 py-2">{{ session('status') }}</p>
         @endif
 
+        @if ($user->isAdmin())
+            <x-admin-panel :pending-users="$pendingUsers" :pending-inventions="$pendingInventions"
+                :validated-inventions="$validatedInventions" :themes="$themes" :active-tab="$activeTab" />
+        @endif
+
         {{-- Statut d'acceptation --}}
         <section class="rounded-xl border-2 border-custom-accent-two p-6">
             <h2 class="mb-3 text-lg font-semibold">Statut de mon compte</h2>

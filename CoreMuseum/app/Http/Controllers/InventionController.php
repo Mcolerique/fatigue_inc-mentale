@@ -8,7 +8,7 @@ class InventionController extends Controller
 {
     public function detail(Invention $invention)
     {
-        abort_unless($invention->validee || session('user')?->role === 'admin', 403);
+        abort_unless($invention->validee || auth()->user()?->isAdmin(), 403);
 
         return view('invention.exemple', ['invention' => $invention]);
     }
