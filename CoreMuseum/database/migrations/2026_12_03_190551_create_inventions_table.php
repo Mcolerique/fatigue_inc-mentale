@@ -18,7 +18,7 @@ return new class extends Migration
             $table->date('date_invention');
             $table->text('ref_image');
             $table->text('description');
-            $table->foreignId('createur')->constrained('myusers');
+            $table->foreignId('createur')->nullable()->constrained('myusers');
             $table->boolean('validee');
         });
     }
