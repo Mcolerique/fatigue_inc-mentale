@@ -13,7 +13,7 @@ class InventionSeeder extends Seeder
     public function run(): void
     {
         DB::table("inventions")->insert(["id" => 1, "nom_invention" => "Monster en poudre (à sniffer)", "date_invention" => 2027, "ref_image" => "image-resources2.jpg", "description" => "test", "createur" => NULL, "validee" => true]);
-        DB::table("inventions")->insert(["id" => 2, "nom_invention" => "linux 2", "date_invention" => 2028, "ref_image" => "chaffy.png", "description" => "est", "createur" => NULL, "validee" => true]);
+        DB::table("inventions")->insert(["id" => 2, "nom_invention" => "linux 2", "date_invention" => 2028, "ref_image" => "images.png", "description" => "est", "createur" => NULL, "validee" => true]);
         DB::table("inventions")->insert(["id" => 3, "nom_invention" => "un patch note lol equilibré", "date_invention" => 2029, "ref_image" => "chaffy.png", "description" => "est", "createur" => NULL, "validee" => true]);
         DB::table("inventions")->insert(["id" => 4, "nom_invention" => "un bâtiment informatique sans amiante", "date_invention" => 2030, "ref_image" => "chaffy.png", "description" => "est", "createur" => NULL, "validee" => true]);
         DB::table("inventions")->insert(["id" => 5, "nom_invention" => "Sans devistan", "date_invention" => 2031, "ref_image" => "chaffy.png", "description" => "est", "createur" => NULL, "validee" => true]);
