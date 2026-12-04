@@ -153,7 +153,7 @@
                         <li class="flex flex-col gap-1 py-3">
                             <span class="font-semibold">{{ $invention->nom_invention }}</span>
                             <span class="text-sm">
-                                {{ $invention->date_invention }}
+                                {{ $invention->date_invention_formatee }}
                                 @if ($invention->themes->isNotEmpty())
                                     · {{ $invention->themes->pluck('nom')->map(fn ($nom) => ucfirst($nom))->join(', ') }}
                                 @endif

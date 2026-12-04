@@ -58,3 +58,12 @@ test('les inventions du seeder et celles du formulaire sont triées ensemble par
         ->assertOk()
         ->assertSeeInOrder(['Ajoutée via le formulaire', 'Monster en poudre', 'Balatro 2']);
 });
+
+test('la date d une invention est affichée au format européen', function () {
+    $invention = creerInvention(['date_invention' => '2031-04-12']);
+
+    $this->get(route('invention_detail', $invention))
+        ->assertOk()
+        ->assertSee('12/04/2031')
+        ->assertDontSee('2031-04-12');
+});

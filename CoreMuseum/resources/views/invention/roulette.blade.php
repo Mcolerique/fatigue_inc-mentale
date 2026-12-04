@@ -104,7 +104,7 @@
                  class="w-full max-w-md translate-y-4 rounded-2xl border border-custom-accent-two bg-white/10 p-6 text-center opacity-0 shadow-xl backdrop-blur transition duration-700 delay-[6000ms] group-has-[input:checked]:translate-y-0 group-has-[input:checked]:opacity-100 motion-reduce:delay-0 motion-reduce:transition-none">
                 <p class="text-sm uppercase tracking-widest text-white/70">La roue a choisi</p>
                 <p class="mt-2 text-3xl font-bold text-custom-accent-one">{{ $winner->nom_invention }}</p>
-                <p class="mt-1 italic">{{ $winner->date_invention }}</p>
+                <p class="mt-1 italic">{{ $winner->date_invention_formatee }}</p>
 
                 <div class="mt-6 flex flex-wrap justify-center gap-4">
                     <a href="{{ route('invention_detail', $winner) }}"

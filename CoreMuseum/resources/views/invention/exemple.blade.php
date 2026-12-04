@@ -9,6 +9,6 @@
 
 @section('description')
     <h1 class="text-3xl font-semibold text-icy-blue">{{ $invention->nom_invention }}</h1>
-    <p class="mb-4 italic">{{ $invention->date_invention }}</p>
+    <p class="mb-4 italic">{{ $invention->date_invention_formatee }}</p>
     <p class="whitespace-pre-line">{{ $invention->description }}</p>
 @endsection

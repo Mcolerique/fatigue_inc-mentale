@@ -62,7 +62,7 @@
                     <a href="{{ route('invention_detail', $pendingInvention) }}" class="font-semibold underline-offset-2 hover:underline">
                         {{ $pendingInvention->nom_invention }}
                     </a>
-                    <p class="text-sm text-custom-accent-one">{{ $pendingInvention->date_invention }}</p>
+                    <p class="text-sm text-custom-accent-one">{{ $pendingInvention->date_invention_formatee }}</p>
                 </div>
                 <div class="flex gap-2">
                     <form method="POST" action="{{ route('admin.inventions.validate', $pendingInvention) }}">
@@ -91,7 +91,7 @@
                     <a href="{{ route('invention_detail', $validatedInvention) }}" class="font-semibold underline-offset-2 hover:underline">
                         {{ $validatedInvention->nom_invention }}
                     </a>
-                    <p class="text-sm text-custom-accent-one">{{ $validatedInvention->date_invention }}</p>
+                    <p class="text-sm text-custom-accent-one">{{ $validatedInvention->date_invention_formatee }}</p>
                 </div>
                 <form method="POST" action="{{ route('admin.inventions.destroy', $validatedInvention) }}"
                     x-on:submit="if (! confirm('Supprimer définitivement cette invention ?')) $event.preventDefault()">
