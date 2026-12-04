@@ -47,16 +47,6 @@ return [
             'report' => false,
         ],
 
-        // Images des inventions : servies via asset('img/' . $invention->ref_image)
-        'inventions' => [
-            'driver' => 'local',
-            'root' => public_path('img'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/img',
-            'visibility' => 'public',
-            'throw' => false,
-            'report' => false,
-        ],
-
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

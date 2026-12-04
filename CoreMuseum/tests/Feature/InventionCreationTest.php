@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Storage;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
-    Storage::fake('inventions');
+    Storage::fake('public');
 });
 
 /**
@@ -55,7 +55,10 @@ test('a validated user can propose an invention that stays pending', function ()
         ->and($invention->createur)->toBe($user->id)
         ->and($invention->themes->pluck('id')->sort()->values()->all())->toBe($themes->pluck('id')->sort()->values()->all());
 
-    Storage::disk('inventions')->assertExists($invention->ref_image);
+    expect($invention->ref_image)->toStartWith('inventions/')
+        ->and($invention->image_url)->toBe(asset('storage/'.$invention->ref_image));
+
+    Storage::disk('public')->assertExists($invention->ref_image);
 });
 
 test('an admin can propose an invention whatever the account status', function () {
@@ -189,3 +192,33 @@ test('the invention date must use the Y-m-d format so that dates sort correctly'
 
     expect(Invention::count())->toBe(0);
 })->with(['12/04/2031', 'April 12 2031', '2031']);
+
+test('a failed image write shows an error instead of creating an invention without image', function () {
+    $user = Myuser::factory()->valide()->create();
+    $theme = Theme::factory()->create();
+
+    $image = Mockery::mock(fakePng())->makePartial();
+    $image->shouldReceive('store')->andReturn(false);
+
+    $this->actingAs($user)
+        ->post(route('account.inventions.store'), inventionData([$theme->id], ['image' => $image]))
+        ->assertSessionHasErrorsIn('invention', ['image']);
+
+    expect(Invention::count())->toBe(0);
+});
+
+test('the timeline shows an uploaded image from the storage folder', function () {
+    $user = Myuser::factory()->valide()->create();
+    $theme = Theme::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('account.inventions.store'), inventionData([$theme->id]));
+
+    $invention = Invention::first();
+    $invention->update(['validee' => true]);
+
+    $this->withoutVite()
+        ->get(route('invention_accueil'))
+        ->assertOk()
+        ->assertSee(asset('storage/'.$invention->ref_image), false);
+});
