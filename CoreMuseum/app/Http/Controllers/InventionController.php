@@ -3,6 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Invention;
+use App\Models\Theme;
+use Illuminate\Support\Arr;
+use Illuminate\View\View;
+use Laravel\Mcp\Request;
 
 class InventionController extends Controller
 {
@@ -12,6 +16,38 @@ class InventionController extends Controller
         abort_unless($invention->validee || session('user')?->role === 'admin', 403);
 
         return view('invention.exemple', ['invention' => $invention]);
+    }
+
+    public function all(Request $request): View
+    {
+        $themes = Theme::orderBy('nom')->get();
+        $allThemeIds = $themes->pluck('id');
+
+        $selectedThemeIds = $request->has('filtre')
+            ? collect(Arr::wrap($request->input('themes')))
+                ->filter(fn ($id) => is_numeric($id))
+                ->map(fn ($id) => (int) $id)
+                ->intersect($allThemeIds)
+                ->values()
+            : $allThemeIds;
+
+        $isFiltered = $selectedThemeIds->count() < $allThemeIds->count();
+
+        $inventions = Invention::query()
+            ->where('validee', true)
+            ->when($isFiltered, fn ($query) => $query->whereHas(
+                'themes',
+                fn ($themeQuery) => $themeQuery->whereIn('themes.id', $selectedThemeIds),
+            ))
+            ->orderBy('date_invention')
+            ->get();
+
+        return view('home', [
+            'inventions' => $inventions,
+            'themes' => $themes,
+            'selectedThemeIds' => $selectedThemeIds->all(),
+            'isFiltered' => $isFiltered,
+        ]);
     }
 
     public function roulette()
