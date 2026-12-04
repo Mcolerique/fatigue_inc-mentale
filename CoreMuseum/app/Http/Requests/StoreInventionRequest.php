@@ -30,7 +30,7 @@ class StoreInventionRequest extends FormRequest
     {
         return [
             'nom_invention' => ['required', 'string', 'max:255'],
-            'date_invention' => ['required', 'date'],
+            'date_invention' => ['required', 'date_format:Y-m-d'],
             'description' => ['required', 'string', 'max:5000'],
             'image' => ['required', 'image', 'max:2048'],
             'themes' => ['required', 'array', 'min:1'],

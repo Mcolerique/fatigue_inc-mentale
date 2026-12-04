@@ -178,3 +178,14 @@ test('pending inventions do not appear on the timeline', function () {
         ->assertSee('Invention validée')
         ->assertDontSee('Invention en attente');
 });
+
+test('the invention date must use the Y-m-d format so that dates sort correctly', function (string $date) {
+    $user = Myuser::factory()->valide()->create();
+    $theme = Theme::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('account.inventions.store'), inventionData([$theme->id], ['date_invention' => $date]))
+        ->assertSessionHasErrorsIn('invention', ['date_invention']);
+
+    expect(Invention::count())->toBe(0);
+})->with(['12/04/2031', 'April 12 2031', '2031']);

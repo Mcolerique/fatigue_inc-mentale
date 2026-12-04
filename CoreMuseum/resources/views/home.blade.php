@@ -2,7 +2,13 @@
 
 @section('title', 'Home')
 @section('body')
-    <section class="h-full overflow-x-auto overflow-y-hidden">
+    {{-- La molette verticale fait défiler la frise horizontalement (le défilement horizontal natif, ex. pavé tactile, est conservé) --}}
+    <section x-data
+        x-on:wheel="if (Math.abs($event.deltaY) > Math.abs($event.deltaX)) {
+            $event.preventDefault();
+            $el.scrollLeft += $event.deltaMode === 1 ? $event.deltaY * 40 : $event.deltaY;
+        }"
+        class="h-full overflow-x-auto overflow-y-hidden">
         @if ($inventions->isEmpty())
             <p class="flex h-full items-center justify-center text-white">
                 Pas d'inventions à vous montrer pour le moment désolé !

@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Invention;
+use Database\Seeders\InventionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -47,4 +48,13 @@ test('la frise trie les inventions par date', function () {
     $this->get(route('invention_accueil'))
         ->assertOk()
         ->assertSeeInOrder(['Plus ancienne', 'Plus récente']);
+});
+
+test('les inventions du seeder et celles du formulaire sont triées ensemble par date', function () {
+    $this->seed(InventionSeeder::class);
+    creerInvention(['nom_invention' => 'Ajoutée via le formulaire', 'date_invention' => '2027-06-15']);
+
+    $this->get(route('invention_accueil'))
+        ->assertOk()
+        ->assertSeeInOrder(['Monster en poudre', 'Ajoutée via le formulaire', 'Linux 2']);
 });
