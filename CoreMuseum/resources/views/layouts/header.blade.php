@@ -19,6 +19,20 @@
                     Accueil
                 </a>
 
+                @guest
+                    <button type="button" x-on:click="$dispatch('open-auth', 'login')"
+                        class="font-semibold rounded-md px-4 py-4 text-sm transition hover:bg-custom-accent-one hover:text-custom-bg-two">
+                        Connexion
+                    </button>
+                @endguest
+
+                @auth
+                    <a href="{{ route('account') }}"
+                        class="font-semibold rounded-md px-4 py-4 text-sm transition hover:bg-custom-accent-one hover:text-custom-bg-two">
+                        Mon compte
+                    </a>
+                @endauth
+
             </nav>
         </div>
 
