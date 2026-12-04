@@ -2,6 +2,7 @@
 
 @section('title', 'Home')
 @section('body')
+    <div class="relative h-full">
     {{-- La molette verticale fait défiler la frise horizontalement (le défilement horizontal natif, ex. pavé tactile, est conservé) --}}
     <section x-data
         x-on:wheel="if (Math.abs($event.deltaY) > Math.abs($event.deltaX)) {
@@ -11,7 +12,11 @@
         class="h-full overflow-x-auto overflow-y-hidden">
         @if ($inventions->isEmpty())
             <p class="flex h-full items-center justify-center text-white">
-                Pas d'inventions à vous montrer pour le moment désolé !
+                @if ($isFiltered)
+                    Aucune invention ne correspond aux thèmes sélectionnés.
+                @else
+                    Pas d'inventions à vous montrer pour le moment désolé !
+                @endif
             </p>
         @else
             <div class="relative flex h-full min-w-max px-16">
@@ -49,4 +54,9 @@
             </div>
         @endif
     </section>
+
+    @if ($themes->isNotEmpty())
+        <x-theme-filter :themes="$themes" :selected-theme-ids="$selectedThemeIds" />
+    @endif
+    </div>
 @endsection
