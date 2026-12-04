@@ -13,3 +13,5 @@ Route::view('/invention', 'invention.exemple');
 Route::view('/defi', 'defis')->name('view_defis');
 
 Route::get('/inventions/{invention}', [InventionController::class, 'detail'])->name('invention_detail');
+
+Route::get('/roulette', [InventionController::class, 'roulette'])->name('roulette');
