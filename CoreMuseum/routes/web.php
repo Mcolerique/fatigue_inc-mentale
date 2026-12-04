@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\InventionController;
 use App\Http\Controllers\MyuserController;
 use Illuminate\Support\Facades\Route;
@@ -30,4 +31,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/mon-compte', [MyuserController::class, 'account'])->name('account');
     Route::post('/mon-compte/inventions', [InventionController::class, 'store'])->name('account.inventions.store');
     Route::post('/deconnexion', [MyuserController::class, 'logout'])->name('logout');
+});
+
+// Panneau d'administration (affiché dans "Mon compte")
+Route::middleware(['auth', 'can:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::patch('/utilisateurs/{myuser}/valider', [AdminController::class, 'validateUser'])->name('users.validate');
+    Route::patch('/utilisateurs/{myuser}/refuser', [AdminController::class, 'refuseUser'])->name('users.refuse');
+
+    Route::patch('/inventions/{invention}/valider', [AdminController::class, 'validateInvention'])->name('inventions.validate');
+    Route::delete('/inventions/{invention}/refuser', [AdminController::class, 'refuseInvention'])->name('inventions.refuse');
+    Route::delete('/inventions/{invention}', [AdminController::class, 'destroyInvention'])->name('inventions.destroy');
+
+    Route::post('/themes', [AdminController::class, 'storeTheme'])->name('themes.store');
 });

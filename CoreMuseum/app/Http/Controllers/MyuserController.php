@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Invention;
 use App\Models\Myuser;
 use App\Models\Theme;
+use App\StatutCompte;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -63,26 +65,45 @@ class MyuserController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
+        // Un administrateur arrive directement sur son panneau (dans "Mon compte")
+        if ($user->isAdmin()) {
+            return redirect()->route('account');
+        }
+
         return redirect()->intended(url()->previous());
     }
 
     /**
      * Page "Mon compte" : informations, statut d'acceptation,
-     * formulaire de proposition d'invention et inventions en attente.
+     * formulaire de proposition d'invention et inventions en attente de l'utilisateur.
+     * Pour un administrateur, ajoute les données du panneau d'administration.
      */
     public function account(Request $request): View
     {
         $user = $request->user();
 
-        return view('account', [
+        $data = [
             'user' => $user,
             'themes' => Theme::orderBy('nom')->get(),
-            'pendingInventions' => $user->inventions()
+            'myPendingInventions' => $user->inventions()
                 ->where('validee', false)
                 ->with('themes')
                 ->latest('id')
                 ->get(),
-        ]);
+        ];
+
+        if ($user->isAdmin()) {
+            $data += [
+                'pendingUsers' => Myuser::where('statut', StatutCompte::Attente)->orderBy('created_at')->get(),
+                'pendingInventions' => Invention::where('validee', false)->orderBy('id')->get(),
+                'validatedInventions' => Invention::where('validee', true)->orderBy('date_invention')->get(),
+                'activeTab' => in_array($request->query('onglet'), AdminController::TABS, true)
+                    ? $request->query('onglet')
+                    : AdminController::TABS[0],
+            ];
+        }
+
+        return view('account', $data);
     }
 
     public function logout(Request $request): RedirectResponse

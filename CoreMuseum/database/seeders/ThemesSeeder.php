@@ -12,12 +12,8 @@ class ThemesSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('themes')->insert(['nom' => 'medecine']);
-        DB::table('themes')->insert(['nom' => 'informatique']);
-        DB::table('themes')->insert(['nom' => 'science']);
-        DB::table('themes')->insert(['nom' => 'construction']);
-        DB::table('themes')->insert(['nom' => 'mecanique']);
-        DB::table('themes')->insert(['nom' => 'divers']);
-        DB::table('themes')->insert(['nom' => 'litterature']);
+        foreach (['medecine', 'informatique', 'science', 'construction', 'mecanique', 'divers', 'litterature'] as $nom) {
+            DB::table('themes')->updateOrInsert(['nom' => $nom], ['created_at' => now(), 'updated_at' => now()]);
+        }
     }
 }

@@ -19,6 +19,11 @@
             <p class="rounded-md bg-green-700 px-4 py-2">{{ session('status') }}</p>
         @endif
 
+        @if ($user->isAdmin())
+            <x-admin-panel :pending-users="$pendingUsers" :pending-inventions="$pendingInventions"
+                :validated-inventions="$validatedInventions" :themes="$themes" :active-tab="$activeTab" />
+        @endif
+
         {{-- Onglets --}}
         <nav class="flex flex-wrap gap-2 border-b border-custom-accent-two pb-2">
             <button type="button" x-on:click="tab = 'profile'"
@@ -29,7 +34,7 @@
                     class="{{ $tabClass }}">Proposer une invention</button>
             <button type="button" x-on:click="tab = 'pending'"
                     :class="tab === 'pending' ? 'bg-custom-accent-two' : 'hover:bg-custom-bg-one'"
-                    class="{{ $tabClass }}">Inventions en attente ({{ $pendingInventions->count() }})</button>
+                    class="{{ $tabClass }}">Inventions en attente ({{ $myPendingInventions->count() }})</button>
         </nav>
 
         {{-- Onglet : profil --}}
@@ -140,11 +145,11 @@
         <section x-show="tab === 'pending'" class="{{ $cardClass }}">
             <h2 class="mb-4 text-lg font-semibold">Mes inventions en attente de validation</h2>
 
-            @if ($pendingInventions->isEmpty())
+            @if ($myPendingInventions->isEmpty())
                 <p class="text-sm italic">Aucune invention en attente.</p>
             @else
                 <ul class="flex flex-col divide-y divide-custom-accent-two">
-                    @foreach ($pendingInventions as $invention)
+                    @foreach ($myPendingInventions as $invention)
                         <li class="flex flex-col gap-1 py-3">
                             <span class="font-semibold">{{ $invention->nom_invention }}</span>
                             <span class="text-sm">

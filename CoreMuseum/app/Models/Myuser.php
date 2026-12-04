@@ -36,6 +36,11 @@ class Myuser extends Authenticatable
         return 'mot_de_passe';
     }
 
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
     public function inventions(): HasMany
     {
         return $this->hasMany(Invention::class, 'createur');
