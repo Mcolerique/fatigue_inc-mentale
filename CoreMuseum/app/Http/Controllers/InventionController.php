@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreInventionRequest;
 use App\Models\Invention;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 
 class InventionController extends Controller
 {
@@ -44,5 +47,33 @@ class InventionController extends Controller
             'segment' => $segment,
             'rotation' => $rotation,
         ]);
+    }
+
+    /**
+     * Enregistre une invention proposée depuis "Mon compte".
+     * Elle reste en attente (validee = false) jusqu'à sa validation par un admin.
+     */
+    public function store(StoreInventionRequest $request): RedirectResponse
+    {
+        $validated = $request->validated();
+
+        $imageName = $request->file('image')->store('', 'inventions');
+
+        DB::transaction(function () use ($validated, $imageName, $request): void {
+            $invention = Invention::create([
+                'nom_invention' => $validated['nom_invention'],
+                'date_invention' => $validated['date_invention'],
+                'description' => $validated['description'],
+                'ref_image' => $imageName,
+                'createur' => $request->user()->id,
+                'validee' => false,
+            ]);
+
+            $invention->themes()->attach($validated['themes']);
+        });
+
+        return redirect()->route('account')
+            ->with('tab', 'pending')
+            ->with('status', 'Invention envoyée ! Elle apparaîtra sur la frise une fois validée par un administrateur.');
     }
 }

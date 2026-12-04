@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Myuser;
+use App\Models\Theme;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -66,11 +67,22 @@ class MyuserController extends Controller
     }
 
     /**
-     * Page "Mon compte" : informations et statut d'acceptation.
+     * Page "Mon compte" : informations, statut d'acceptation,
+     * formulaire de proposition d'invention et inventions en attente.
      */
     public function account(Request $request): View
     {
-        return view('account', ['user' => $request->user()]);
+        $user = $request->user();
+
+        return view('account', [
+            'user' => $user,
+            'themes' => Theme::orderBy('nom')->get(),
+            'pendingInventions' => $user->inventions()
+                ->where('validee', false)
+                ->with('themes')
+                ->latest('id')
+                ->get(),
+        ]);
     }
 
     public function logout(Request $request): RedirectResponse

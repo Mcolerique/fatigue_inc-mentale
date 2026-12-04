@@ -1,53 +1,162 @@
 @extends('templates.base')
 
+@php
+    // Onglet ouvert au chargement : le formulaire s'il contient des erreurs,
+    // sinon celui demandé par la redirection, sinon le profil.
+    $initialTab = $errors->invention->any() ? 'create' : session('tab', 'profile');
+
+    $tabClass = 'rounded-md px-4 py-2 text-sm font-medium transition';
+    $inputClass = 'rounded-md bg-white px-3 py-2 text-black';
+    $cardClass = 'rounded-xl border-2 border-custom-accent-two p-6';
+@endphp
+
 @section('title', 'Mon compte')
 @section('body')
-    <div class="mx-auto flex max-w-4xl flex-col gap-6 px-4 py-8 text-custom-font">
+    <div x-data="{ tab: @js($initialTab) }" class="mx-auto flex max-w-4xl flex-col gap-6 px-4 py-8 text-custom-font">
         <h1 class="text-2xl font-bold">Mon compte</h1>
 
         @if (session('status'))
             <p class="rounded-md bg-green-700 px-4 py-2">{{ session('status') }}</p>
         @endif
 
-        {{-- Statut d'acceptation --}}
-        <section class="rounded-xl border-2 border-custom-accent-two p-6">
-            <h2 class="mb-3 text-lg font-semibold">Statut de mon compte</h2>
-            <span class="inline-block rounded-full px-3 py-1 text-sm font-semibold {{ $user->statut->badgeClasses() }}">
-                {{ $user->statut->label() }}
-            </span>
-            <p class="mt-3 text-sm">{{ $user->statut->description() }}</p>
+        {{-- Onglets --}}
+        <nav class="flex flex-wrap gap-2 border-b border-custom-accent-two pb-2">
+            <button type="button" x-on:click="tab = 'profile'"
+                    :class="tab === 'profile' ? 'bg-custom-accent-two' : 'hover:bg-custom-bg-one'"
+                    class="{{ $tabClass }}">Mon profil</button>
+            <button type="button" x-on:click="tab = 'create'"
+                    :class="tab === 'create' ? 'bg-custom-accent-two' : 'hover:bg-custom-bg-one'"
+                    class="{{ $tabClass }}">Proposer une invention</button>
+            <button type="button" x-on:click="tab = 'pending'"
+                    :class="tab === 'pending' ? 'bg-custom-accent-two' : 'hover:bg-custom-bg-one'"
+                    class="{{ $tabClass }}">Inventions en attente ({{ $pendingInventions->count() }})</button>
+        </nav>
+
+        {{-- Onglet : profil --}}
+        <div x-show="tab === 'profile'" class="flex flex-col gap-6">
+            <section class="{{ $cardClass }}">
+                <h2 class="mb-3 text-lg font-semibold">Statut de mon compte</h2>
+                <span class="inline-block rounded-full px-3 py-1 text-sm font-semibold {{ $user->statut->badgeClasses() }}">
+                    {{ $user->statut->label() }}
+                </span>
+                <p class="mt-3 text-sm">{{ $user->statut->description() }}</p>
+            </section>
+
+            <section class="{{ $cardClass }}">
+                <h2 class="mb-3 text-lg font-semibold">Mes informations</h2>
+                <dl class="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2">
+                    <dt class="font-medium text-custom-accent-one">Identifiant</dt>
+                    <dd>{{ $user->identifiant }}</dd>
+
+                    <dt class="font-medium text-custom-accent-one">Email</dt>
+                    <dd>{{ $user->email }}</dd>
+
+                    <dt class="font-medium text-custom-accent-one">Conservation des données</dt>
+                    <dd>{{ ucfirst($user->conservation) }}</dd>
+
+                    <dt class="font-medium text-custom-accent-one">Membre depuis</dt>
+                    <dd>{{ $user->created_at?->format('d/m/Y') }}</dd>
+                </dl>
+            </section>
+
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit"
+                    class="rounded-md bg-custom-accent-two px-4 py-2 font-medium transition hover:bg-custom-accent-one hover:text-custom-bg-two">
+                    Se déconnecter
+                </button>
+            </form>
+        </div>
+
+        {{-- Onglet : proposer une invention --}}
+        <section x-show="tab === 'create'" class="{{ $cardClass }}">
+            <h2 class="mb-4 text-lg font-semibold">Proposer une invention</h2>
+
+            @can('create', App\Models\Invention::class)
+                <form method="POST" action="{{ route('account.inventions.store') }}" enctype="multipart/form-data"
+                      class="flex flex-col gap-4">
+                    @csrf
+
+                    <label class="flex flex-col gap-1">
+                        Nom de l'invention
+                        <input type="text" name="nom_invention" value="{{ old('nom_invention') }}" required maxlength="255"
+                               class="{{ $inputClass }}">
+                        @error('nom_invention', 'invention') <span class="text-sm text-red-400">{{ $message }}</span> @enderror
+                    </label>
+
+                    <label class="flex flex-col gap-1">
+                        Date de l'invention
+                        <input type="date" name="date_invention" value="{{ old('date_invention') }}" required
+                               class="{{ $inputClass }}">
+                        @error('date_invention', 'invention') <span class="text-sm text-red-400">{{ $message }}</span> @enderror
+                    </label>
+
+                    <label class="flex flex-col gap-1">
+                        Description
+                        <textarea name="description" rows="5" required maxlength="5000"
+                                  class="{{ $inputClass }}">{{ old('description') }}</textarea>
+                        @error('description', 'invention') <span class="text-sm text-red-400">{{ $message }}</span> @enderror
+                    </label>
+
+                    <label class="flex flex-col gap-1">
+                        Image (2 Mo maximum)
+                        <input type="file" name="image" accept="image/*" required
+                               class="rounded-md border border-custom-accent-two px-3 py-2 file:mr-3 file:rounded-md file:border-0 file:bg-custom-accent-two file:px-3 file:py-1 file:text-custom-font">
+                        @error('image', 'invention') <span class="text-sm text-red-400">{{ $message }}</span> @enderror
+                    </label>
+
+                    <fieldset class="flex flex-col gap-2">
+                        <legend class="mb-1">Thèmes (un ou plusieurs)</legend>
+
+                        @forelse ($themes as $theme)
+                            <label class="flex items-center gap-2">
+                                <input type="checkbox" name="themes[]" value="{{ $theme->id }}"
+                                       @checked(in_array($theme->id, old('themes', [])))
+                                       class="size-4 accent-custom-accent-one">
+                                {{ ucfirst($theme->nom) }}
+                            </label>
+                        @empty
+                            <p class="text-sm italic">Aucun thème n'est disponible pour le moment.</p>
+                        @endforelse
+
+                        @error('themes', 'invention') <span class="text-sm text-red-400">{{ $message }}</span> @enderror
+                        @error('themes.*', 'invention') <span class="text-sm text-red-400">{{ $message }}</span> @enderror
+                    </fieldset>
+
+                    <p class="text-sm">Votre invention apparaîtra sur la frise une fois validée par un administrateur.</p>
+
+                    <button type="submit"
+                        class="self-start rounded-md bg-custom-accent-two px-4 py-2 font-medium transition hover:bg-custom-accent-one hover:text-custom-bg-two">
+                        Envoyer l'invention
+                    </button>
+                </form>
+            @else
+                <p>Vous pourrez proposer des inventions une fois votre compte validé par un administrateur.</p>
+                <p class="mt-2 text-sm">Statut actuel : <strong>{{ $user->statut->label() }}</strong></p>
+            @endcan
         </section>
 
-        {{-- Informations --}}
-        <section class="rounded-xl border-2 border-custom-accent-two p-6">
-            <h2 class="mb-3 text-lg font-semibold">Mes informations</h2>
-            <dl class="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2">
-                <dt class="font-medium text-custom-accent-one">Identifiant</dt>
-                <dd>{{ $user->identifiant }}</dd>
+        {{-- Onglet : inventions en attente --}}
+        <section x-show="tab === 'pending'" class="{{ $cardClass }}">
+            <h2 class="mb-4 text-lg font-semibold">Mes inventions en attente de validation</h2>
 
-                <dt class="font-medium text-custom-accent-one">Email</dt>
-                <dd>{{ $user->email }}</dd>
-
-                <dt class="font-medium text-custom-accent-one">Conservation des données</dt>
-                <dd>{{ ucfirst($user->conservation) }}</dd>
-
-                <dt class="font-medium text-custom-accent-one">Membre depuis</dt>
-                <dd>{{ $user->created_at?->format('d/m/Y') }}</dd>
-            </dl>
+            @if ($pendingInventions->isEmpty())
+                <p class="text-sm italic">Aucune invention en attente.</p>
+            @else
+                <ul class="flex flex-col divide-y divide-custom-accent-two">
+                    @foreach ($pendingInventions as $invention)
+                        <li class="flex flex-col gap-1 py-3">
+                            <span class="font-semibold">{{ $invention->nom_invention }}</span>
+                            <span class="text-sm">
+                                {{ $invention->date_invention }}
+                                @if ($invention->themes->isNotEmpty())
+                                    · {{ $invention->themes->pluck('nom')->map(fn ($nom) => ucfirst($nom))->join(', ') }}
+                                @endif
+                            </span>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
         </section>
-
-        {{-- Inventions : l'ajout sera codé plus tard --}}
-        <section class="rounded-xl border-2 border-custom-accent-two p-6">
-            <h2 class="mb-3 text-lg font-semibold">Mes inventions</h2>
-            <p class="text-sm">L'ajout d'inventions arrive bientôt.</p>
-        </section>
-
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button type="submit"
-                class="rounded-md bg-custom-accent-two px-4 py-2 font-medium transition hover:bg-custom-accent-one hover:text-custom-bg-two">
-                Se déconnecter
-            </button>
-        </form>
     </div>
 @endsection
