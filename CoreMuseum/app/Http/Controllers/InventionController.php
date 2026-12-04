@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Invention;
 use App\Models\Theme;
+use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\View\View;
-use Laravel\Mcp\Request;
 
 class InventionController extends Controller
 {
