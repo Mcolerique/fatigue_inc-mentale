@@ -29,7 +29,7 @@
  
         <h2 class="text-xl font-bold mb-2">Propriété intellectuelle</h2>
         <p class="mb-3">
-            Le code et les textes de ce site ont été réalisés par l'équipe [NOM DE VOTRE ÉQUIPE].
+            Le code et les textes de ce site ont été réalisés par l'équipe Fatigue incrémentale.
         </p>
         <p class="mb-6">
             Les logos des partenaires (CGI, Axopen, FlaktGroup, KPS, Litha) appartiennent à leurs propriétaires
