@@ -34,7 +34,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-custom-accent-two/50 py-3 last:border-0">
                 <div>
                     <p class="font-semibold">{{ $pendingUser->identifiant }}</p>
-                    <p class="text-sm text-custom-accent-one">{{ $pendingUser->email }} · inscrit le {{ $pendingUser->created_at?->format('d/m/Y') }}</p>
+                    <p class="text-sm text-custom-accent-one">Inscrit le {{ $pendingUser->created_at?->format('d/m/Y') }}</p>
                 </div>
                 <div class="flex gap-2">
                     <form method="POST" action="{{ route('admin.users.validate', $pendingUser) }}">

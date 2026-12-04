@@ -53,9 +53,6 @@
                     <dt class="font-medium text-custom-accent-one">Identifiant</dt>
                     <dd>{{ $user->identifiant }}</dd>
 
-                    <dt class="font-medium text-custom-accent-one">Email</dt>
-                    <dd>{{ $user->email }}</dd>
-
                     <dt class="font-medium text-custom-accent-one">Conservation des données</dt>
                     <dd>{{ ucfirst($user->conservation) }}</dd>
 

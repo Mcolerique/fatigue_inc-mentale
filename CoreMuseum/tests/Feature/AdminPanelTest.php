@@ -29,10 +29,10 @@ function inventionPourAdmin(array $attributes = []): Invention
 }
 
 test('an admin is redirected to the account page after logging in', function () {
-    Myuser::factory()->admin()->create(['email' => 'admin@example.com']);
+    Myuser::factory()->admin()->create(['identifiant' => 'admin']);
 
     $this->from(route('view_defis'))
-        ->post(route('login.submit'), ['email' => 'admin@example.com', 'mot_de_passe' => 'password'])
+        ->post(route('login.submit'), ['identifiant' => 'admin', 'mot_de_passe' => 'password'])
         ->assertRedirect(route('account'));
 });
 
