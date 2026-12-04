@@ -93,6 +93,15 @@
                 On a implémenté le systeme de compte en utilistant le systeme view,Middleware,Models,Controllers et migrations de laravel, 
                 simplement car on étais a l'aise avec ce framework .
             </p>
+            <p class="mt-2">
+                Le départ est programmé plutôt qu'immédiat : depuis « Mon compte », l'utilisateur choisit une durée de
+                conservation (standard : 30 jours, longue : 365 jours) et confirme avec son mot de passe. Le compte passe
+                « en cours de suppression » avec une date d'échéance visible, et la fermeture reste annulable jusque-là.
+                Une tâche planifiée chaque jour envoie un rappel 7 jours avant l'échéance, au titulaire comme aux
+                administrateurs, qui suivent toutes les fermetures dans un onglet dédié. Un compte n'est jamais supprimé
+                sans avoir reçu ce rappel. Comme nous ne collectons pas d'email, les rappels s'affichent dans l'application.
+                À l'échéance, le compte est supprimé ; ses inventions publiées restent au musée sans auteur.
+            </p>
         </details>
 
         <br>

@@ -16,7 +16,6 @@ function registrationData(array $overrides = []): array
         'identifiant' => 'ada',
         'mot_de_passe' => 'motdepasse123',
         'mot_de_passe_confirmation' => 'motdepasse123',
-        'conservation' => 'courte',
     ], $overrides);
 }
 

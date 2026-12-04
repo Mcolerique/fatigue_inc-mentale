@@ -18,7 +18,7 @@ class AdminController extends Controller
     /**
      * Onglets du panneau, le premier est ouvert par défaut.
      */
-    public const TABS = ['utilisateurs', 'inventions', 'suppression', 'themes'];
+    public const TABS = ['utilisateurs', 'inventions', 'suppression', 'themes', 'fermetures'];
 
     public function validateUser(Myuser $myuser): RedirectResponse
     {

@@ -43,9 +43,12 @@
 
         <h2 class="text-xl font-bold mb-2">Durée de conservation</h2>
         <p class="mb-6">
-            Vos données sont conservées tant que votre compte existe. Elles sont supprimées lorsque votre
-            compte passe au statut « en cours de suppression », puis est effectivement supprimé
-            au bout de 6,7 jours .
+            Vos données sont conservées tant que votre compte existe. Depuis « Mon compte », vous pouvez
+            programmer la fermeture de votre compte en choisissant une durée de conservation : standard
+            (30 jours) ou longue (365 jours). Pendant ce délai, le compte passe au statut « en cours de
+            suppression » et vous pouvez annuler la fermeture. Un rappel vous est affiché 7 jours avant
+            l'échéance, puis le compte et vos données personnelles sont définitivement supprimés. Vos
+            inventions déjà publiées restent au musée, sans être rattachées à votre identifiant.
         </p>
 
         <h2 class="text-xl font-bold mb-2">Vos droits</h2>
