@@ -192,7 +192,6 @@
                     score: 0,
                     bet: 0,
                     stake: 0,                        // mise réellement engagée
-                    allIn: false,                    // tout le score a été misé (achievement "tout perdre")
                     locked: [],                      // copie de la répartition au moment du lancement
                     launched: false,
                     resolved: false,
@@ -231,7 +230,6 @@
 
                             // La mise est débitée dès le lancement et la répartition est figée
                             this.stake = bet;
-                            this.allIn = bet === Math.floor(this.score);
                             this.locked = [...this.assign];
                             this.setScore(this.score - bet);
                         } else if (Number(this.bet) < 0) {
@@ -253,7 +251,8 @@
                         if (m === 2) {
                             window.debloquerAchievement('roulette-double');
                         }
-                        if (this.allIn && diff < 0) {
+                        // Perdre = tomber sur le ×0,5 (la moitié de la mise est perdue)
+                        if (m === 0.5) {
                             window.debloquerAchievement('roulette-tout-perdre');
                         }
 
