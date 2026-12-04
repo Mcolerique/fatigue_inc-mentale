@@ -21,7 +21,7 @@
         this.placer();
         this.open = !this.open;
     },
-}" x-on:keydown.escape.window="open = false" x-on:click.outside="open = false"
+}" data-invention-url="{{ route('invention_detail', $invention) }}" x-on:keydown.escape.window="open = false" x-on:click.outside="open = false"
     x-on:scroll.window.capture="open && placer()" x-on:resize.window="open && placer()" class="relative">
 
     <button type="button" x-ref="image" x-on:click="basculer()" x-bind:aria-expanded="open"

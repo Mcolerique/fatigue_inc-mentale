@@ -76,3 +76,22 @@ test('la roulette affiche la date de l invention tirée au format européen', fu
         ->assertSee('12/04/2031')
         ->assertDontSee('2031-04-12');
 });
+
+test('l image du joueur du flappy pointe vers un fichier qui existe', function () {
+    creerInvention();
+
+    $this->get(route('invention_accueil'))
+        ->assertOk()
+        ->assertSee(asset('img/tux.png'), false);
+
+    expect(public_path('img/tux.png'))->toBeFile();
+});
+
+test('chaque obstacle du jeu porte l adresse de la page de son invention', function () {
+    $invention = creerInvention(['nom_invention' => 'Obstacle']);
+
+    $this->get(route('invention_accueil'))
+        ->assertOk()
+        ->assertSee('data-invention-url="'.route('invention_detail', $invention).'"', false)
+        ->assertSee('const url = obstacle.dataset.inventionUrl;', false);
+});

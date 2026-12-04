@@ -5,8 +5,8 @@
 --}}
 @php
     $authTab = match (true) {
-        $errors->register->any() => 'register',
-        $errors->login->any(), session()->has('openAuth') => 'login',
+        $errors->register->any(), session('authTab') === 'register' => 'register',
+        $errors->login->any(), session()->has('openAuth'), session('authTab') === 'login' => 'login',
         default => null,
     };
 
@@ -25,6 +25,11 @@
         <form method="dialog" class="flex justify-end">
             <button class="text-2xl leading-none hover:text-custom-accent-one" aria-label="Fermer">&times;</button>
         </form>
+
+        {{-- Session expirée pendant la connexion / l'inscription (voir bootstrap/app.php) --}}
+        @if (session('authTab') && session('sessionExpiree'))
+            <p class="mb-4 rounded-md bg-amber-600 px-4 py-2 text-sm">{{ session('sessionExpiree') }}</p>
+        @endif
 
         <div class="mb-6 flex gap-2">
             <button type="button" x-on:click="tab = 'login'"
@@ -82,14 +87,6 @@
                        class="{{ $inputClass }}">
             </label>
 
-            <label class="flex flex-col gap-1">
-                Durée de conservation des données
-                <select name="conservation" class="{{ $inputClass }}">
-                    <option value="courte" @selected(old('conservation') === 'courte')>Courte</option>
-                    <option value="longue" @selected(old('conservation') === 'longue')>Longue</option>
-                </select>
-                @error('conservation', 'register') <span class="text-sm text-red-400">{{ $message }}</span> @enderror
-            </label>
 
             <button type="submit" class="rounded-md bg-custom-accent-two py-2 font-medium transition hover:bg-custom-accent-one hover:text-custom-bg-two">
                 Créer mon compte

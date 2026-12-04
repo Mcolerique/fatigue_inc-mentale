@@ -27,7 +27,7 @@ class AchievementSeeder extends Seeder
             ['code' => 'prestige-2', 'titre' => 'Éternel recommencement', 'description' => 'Prestiger 2 fois.'],
             ['code' => 'prestige-3', 'titre' => 'Jamais deux sans trois', 'description' => 'Prestiger 3 fois.'],
             ['code' => 'roulette-double', 'titre' => 'Quitte ou double', 'description' => 'Doubler la mise avec la roulette.'],
-            ['code' => 'roulette-tout-perdre', 'titre' => 'La maison gagne toujours', 'description' => 'Tout perdre à la roulette.'],
+            ['code' => 'roulette-tout-perdre', 'titre' => 'La maison gagne toujours', 'description' => 'Perdre à la roulette (×0,5 sur sa mise).'],
             ['code' => 'roulette-10-millions', 'titre' => 'Flambeur', 'description' => 'Gagner un total de 10 000 000 avec la roulette.'],
             ['code' => 'flappy-pingouin', 'titre' => 'Les pingouins volent', 'description' => 'Gagner au Flappy Pingouin.'],
         ];

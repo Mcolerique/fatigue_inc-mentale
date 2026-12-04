@@ -37,7 +37,7 @@ enum StatutCompte: string
             self::Valide => 'Votre compte est validé : vos inventions pourront apparaître sur la frise après validation par un administrateur.',
             self::Pause => 'Votre compte a été mis en pause par un administrateur.',
             self::Refuse => 'Votre demande de compte a été refusée par un administrateur.',
-            self::Suppression => 'Votre compte est en cours de suppression.',
+            self::Suppression => 'La fermeture de votre compte est programmée : il reste utilisable jusqu\'à l\'échéance.',
         };
     }
 
