@@ -5,8 +5,12 @@ use App\Models\Myuser;
 use App\Models\Theme;
 use App\StatutCompte;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 
 uses(RefreshDatabase::class);
+
+// Ne jamais toucher aux vraies images de public/img pendant les tests
+beforeEach(fn () => Storage::fake('public'));
 
 /**
  * @param  array<string, mixed>  $attributes
@@ -25,10 +29,10 @@ function inventionPourAdmin(array $attributes = []): Invention
 }
 
 test('an admin is redirected to the account page after logging in', function () {
-    Myuser::factory()->admin()->create(['email' => 'admin@example.com']);
+    Myuser::factory()->admin()->create(['identifiant' => 'admin']);
 
     $this->from(route('view_defis'))
-        ->post(route('login.submit'), ['email' => 'admin@example.com', 'mot_de_passe' => 'password'])
+        ->post(route('login.submit'), ['identifiant' => 'admin', 'mot_de_passe' => 'password'])
         ->assertRedirect(route('account'));
 });
 
@@ -164,4 +168,38 @@ test('an admin can preview a pending invention', function () {
         ->actingAs(Myuser::factory()->admin()->create())
         ->get(route('invention_detail', $invention))
         ->assertOk();
+});
+
+test('deleting or refusing an invention deletes its uploaded image', function (bool $validee, string $route) {
+    Storage::disk('public')->put('inventions/grille-pain.png', 'image');
+    $invention = inventionPourAdmin(['validee' => $validee, 'ref_image' => 'inventions/grille-pain.png']);
+
+    $this->actingAs(Myuser::factory()->admin()->create())
+        ->delete(route($route, $invention));
+
+    Storage::disk('public')->assertMissing('inventions/grille-pain.png');
+})->with([
+    'supprimer' => [true, 'admin.inventions.destroy'],
+    'refuser' => [false, 'admin.inventions.refuse'],
+]);
+
+test('an uploaded image shared with another invention is kept', function () {
+    Storage::disk('public')->put('inventions/grille-pain.png', 'image');
+    $invention = inventionPourAdmin(['validee' => true, 'ref_image' => 'inventions/grille-pain.png']);
+    inventionPourAdmin(['validee' => true, 'ref_image' => 'inventions/grille-pain.png']);
+
+    $this->actingAs(Myuser::factory()->admin()->create())
+        ->delete(route('admin.inventions.destroy', $invention));
+
+    Storage::disk('public')->assertExists('inventions/grille-pain.png');
+});
+
+test('deleting an invention never deletes a seeder image from public/img', function () {
+    $invention = inventionPourAdmin(['validee' => true, 'ref_image' => 'chaffy.png']);
+
+    $this->actingAs(Myuser::factory()->admin()->create())
+        ->delete(route('admin.inventions.destroy', $invention));
+
+    $this->assertModelMissing($invention);
+    expect(public_path('img/chaffy.png'))->toBeFile();
 });

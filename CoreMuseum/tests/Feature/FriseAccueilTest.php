@@ -52,9 +52,27 @@ test('la frise trie les inventions par date', function () {
 
 test('les inventions du seeder et celles du formulaire sont triées ensemble par date', function () {
     $this->seed(InventionSeeder::class);
-    creerInvention(['nom_invention' => 'Ajoutée via le formulaire', 'date_invention' => '2027-06-15']);
+    creerInvention(['nom_invention' => 'Ajoutée via le formulaire', 'date_invention' => '2026-12-31']);
 
     $this->get(route('invention_accueil'))
         ->assertOk()
-        ->assertSeeInOrder(['Monster en poudre', 'Ajoutée via le formulaire', 'Linux 2']);
+        ->assertSeeInOrder(['Ajoutée via le formulaire', 'Monster en poudre', 'Balatro 2']);
+});
+
+test('la date d une invention est affichée au format européen', function () {
+    $invention = creerInvention(['date_invention' => '2031-04-12']);
+
+    $this->get(route('invention_detail', $invention))
+        ->assertOk()
+        ->assertSee('12/04/2031')
+        ->assertDontSee('2031-04-12');
+});
+
+test('la roulette affiche la date de l invention tirée au format européen', function () {
+    creerInvention(['date_invention' => '2031-04-12']);
+
+    $this->get(route('roulette'))
+        ->assertOk()
+        ->assertSee('12/04/2031')
+        ->assertDontSee('2031-04-12');
 });

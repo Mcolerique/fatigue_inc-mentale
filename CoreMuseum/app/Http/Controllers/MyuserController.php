@@ -29,8 +29,7 @@ class MyuserController extends Controller
     public function register(Request $request): RedirectResponse
     {
         $validated = $request->validateWithBag('register', [
-            'identifiant' => ['required', 'string', 'max:50'],
-            'email' => ['required', 'email', 'max:255', 'unique:myusers,email'],
+            'identifiant' => ['required', 'string', 'max:50', 'unique:myusers,identifiant'],
             'mot_de_passe' => ['required', 'confirmed', Password::min(8)],
             'conservation' => ['required', Rule::in(['courte', 'longue'])],
         ]);
@@ -50,16 +49,16 @@ class MyuserController extends Controller
     public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validateWithBag('login', [
-            'email' => ['required', 'email'],
+            'identifiant' => ['required', 'string'],
             'mot_de_passe' => ['required', 'string'],
         ]);
 
-        $user = Myuser::where('email', $credentials['email'])->first();
+        $user = Myuser::where('identifiant', $credentials['identifiant'])->first();
 
         if (! $user || ! Hash::check($credentials['mot_de_passe'], $user->mot_de_passe)) {
             return back()
-                ->withErrors(['email' => 'Email ou mot de passe incorrect.'], 'login')
-                ->onlyInput('email');
+                ->withErrors(['identifiant' => 'Identifiant ou mot de passe incorrect.'], 'login')
+                ->onlyInput('identifiant');
         }
 
         Auth::login($user);
@@ -89,6 +88,10 @@ class MyuserController extends Controller
                 ->where('validee', false)
                 ->with('themes')
                 ->latest('id')
+                ->get(),
+            // Uniquement les achievements débloqués, du plus récent au plus ancien
+            'myAchievements' => $user->achievements()
+                ->orderByPivot('created_at', 'desc')
                 ->get(),
         ];
 

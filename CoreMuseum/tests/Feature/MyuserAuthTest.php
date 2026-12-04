@@ -14,7 +14,6 @@ function registrationData(array $overrides = []): array
 {
     return array_merge([
         'identifiant' => 'ada',
-        'email' => 'ada@example.com',
         'mot_de_passe' => 'motdepasse123',
         'mot_de_passe_confirmation' => 'motdepasse123',
         'conservation' => 'courte',
@@ -47,7 +46,7 @@ test('the auth popup opens on the register tab after a failed registration', fun
     $this->withoutVite()
         ->from(route('invention_accueil'))
         ->followingRedirects()
-        ->post(route('register'), registrationData(['email' => 'pas-un-email']))
+        ->post(route('register'), registrationData(['identifiant' => '']))
         ->assertOk()
         ->assertSee('x-init="$el.showModal()"', false)
         ->assertSee("tab: 'register'", false);
@@ -58,7 +57,7 @@ test('a new account is pending, has a hashed password and is logged in', functio
         ->assertRedirect(route('account'))
         ->assertSessionHas('status');
 
-    $user = Myuser::firstWhere('email', 'ada@example.com');
+    $user = Myuser::firstWhere('identifiant', 'ada');
 
     expect($user->statut)->toBe(StatutCompte::Attente)
         ->and($user->role)->toBe('user')
@@ -70,36 +69,36 @@ test('a new account is pending, has a hashed password and is logged in', functio
 test('the status and role cannot be chosen from the registration form', function () {
     $this->post(route('register'), registrationData(['statut' => 'valide', 'role' => 'admin']));
 
-    $user = Myuser::firstWhere('email', 'ada@example.com');
+    $user = Myuser::firstWhere('identifiant', 'ada');
 
     expect($user->statut)->toBe(StatutCompte::Attente)
         ->and($user->role)->toBe('user');
 });
 
 test('registration errors are stored in the register error bag', function () {
-    Myuser::factory()->create(['email' => 'ada@example.com']);
+    Myuser::factory()->create(['identifiant' => 'ada']);
 
     $this->post(route('register'), registrationData(['mot_de_passe_confirmation' => 'autre']))
-        ->assertSessionHasErrorsIn('register', ['email', 'mot_de_passe']);
+        ->assertSessionHasErrorsIn('register', ['identifiant', 'mot_de_passe']);
 
     $this->assertGuest();
 });
 
 test('a user can log in whatever the status of the account', function (string $statut) {
-    $user = Myuser::factory()->create(['email' => 'ada@example.com', 'statut' => $statut]);
+    $user = Myuser::factory()->create(['identifiant' => 'ada', 'statut' => $statut]);
 
     $this->from(route('view_defis'))
-        ->post(route('login.submit'), ['email' => 'ada@example.com', 'mot_de_passe' => 'password'])
+        ->post(route('login.submit'), ['identifiant' => 'ada', 'mot_de_passe' => 'password'])
         ->assertRedirect(route('view_defis'));
 
     $this->assertAuthenticatedAs($user);
 })->with(['attente', 'valide', 'pause', 'refuse', 'suppression']);
 
 test('a wrong password is rejected', function () {
-    Myuser::factory()->create(['email' => 'ada@example.com']);
+    Myuser::factory()->create(['identifiant' => 'ada']);
 
-    $this->post(route('login.submit'), ['email' => 'ada@example.com', 'mot_de_passe' => 'mauvais'])
-        ->assertSessionHasErrorsIn('login', ['email']);
+    $this->post(route('login.submit'), ['identifiant' => 'ada', 'mot_de_passe' => 'mauvais'])
+        ->assertSessionHasErrorsIn('login', ['identifiant']);
 
     $this->assertGuest();
 });
@@ -113,7 +112,6 @@ test('the account page shows the user information and acceptance status', functi
         ->get(route('account'))
         ->assertOk()
         ->assertSee('ada')
-        ->assertSee($user->email)
         ->assertSee($expectedStatut->label())
         ->assertSee($expectedStatut->description());
 })->with(['attente', 'valide', 'pause', 'refuse', 'suppression']);

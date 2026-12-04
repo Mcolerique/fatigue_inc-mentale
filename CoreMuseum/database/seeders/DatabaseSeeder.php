@@ -19,6 +19,8 @@ class DatabaseSeeder extends Seeder
             MyusersSeeder::class,
             InventionSeeder::class,
             ThemesSeeder::class,
+            ThemesInventionSeeder::class,
+            AchievementSeeder::class,
         ]);
     }
 }
