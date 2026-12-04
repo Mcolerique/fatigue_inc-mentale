@@ -67,3 +67,12 @@ test('la date d une invention est affichée au format européen', function () {
         ->assertSee('12/04/2031')
         ->assertDontSee('2031-04-12');
 });
+
+test('la roulette affiche la date de l invention tirée au format européen', function () {
+    creerInvention(['date_invention' => '2031-04-12']);
+
+    $this->get(route('roulette'))
+        ->assertOk()
+        ->assertSee('12/04/2031')
+        ->assertDontSee('2031-04-12');
+});

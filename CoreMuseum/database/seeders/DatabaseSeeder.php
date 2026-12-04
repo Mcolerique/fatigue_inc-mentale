@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             InventionSeeder::class,
             ThemesSeeder::class,
             ThemesInventionSeeder::class,
+            AchievementSeeder::class,
         ]);
     }
 }

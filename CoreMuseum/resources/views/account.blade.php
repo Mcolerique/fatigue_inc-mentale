@@ -35,6 +35,9 @@
             <button type="button" x-on:click="tab = 'pending'"
                     :class="tab === 'pending' ? 'bg-custom-accent-two' : 'hover:bg-custom-bg-one'"
                     class="{{ $tabClass }}">Inventions en attente ({{ $myPendingInventions->count() }})</button>
+            <button type="button" x-on:click="tab = 'achievements'"
+                    :class="tab === 'achievements' ? 'bg-custom-accent-two' : 'hover:bg-custom-bg-one'"
+                    class="{{ $tabClass }}">Achievements ({{ $myAchievements->count() }})</button>
         </nav>
 
         {{-- Onglet : profil --}}
@@ -154,6 +157,27 @@
                                 @if ($invention->themes->isNotEmpty())
                                     · {{ $invention->themes->pluck('nom')->map(fn ($nom) => ucfirst($nom))->join(', ') }}
                                 @endif
+                            </span>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+        </section>
+
+        {{-- Onglet : achievements débloqués (ceux non réalisés ne sont pas affichés) --}}
+        <section x-show="tab === 'achievements'" x-cloak class="{{ $cardClass }}">
+            <h2 class="mb-4 text-lg font-semibold">Mes achievements débloqués</h2>
+
+            @if ($myAchievements->isEmpty())
+                <p class="text-sm italic">Aucun achievement débloqué pour le moment. Essayez de cliquer sur le titre du musée…</p>
+            @else
+                <ul class="grid gap-3 sm:grid-cols-2">
+                    @foreach ($myAchievements as $achievement)
+                        <li class="flex flex-col gap-1 rounded-lg border border-custom-accent-one bg-custom-bg-one p-4">
+                            <span class="font-semibold text-custom-accent-one">{{ $achievement->titre }}</span>
+                            <span class="text-sm">{{ $achievement->description }}</span>
+                            <span class="text-xs text-white/60">
+                                Débloqué le {{ $achievement->pivot->created_at->format('d/m/Y à H:i') }}
                             </span>
                         </li>
                     @endforeach

@@ -89,6 +89,10 @@ class MyuserController extends Controller
                 ->with('themes')
                 ->latest('id')
                 ->get(),
+            // Uniquement les achievements débloqués, du plus récent au plus ancien
+            'myAchievements' => $user->achievements()
+                ->orderByPivot('created_at', 'desc')
+                ->get(),
         ];
 
         if ($user->isAdmin()) {

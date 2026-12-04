@@ -7,7 +7,7 @@
 
         {{-- Logo + titre (clic uniquement sur logo/titre) --}}
         <div class="flex items-center gap-4 shrink-0">
-            <a x-on:click="count++" class="flex items-center gap-3 cursor-pointer select-none">
+            <a x-on:click="cliquer()" class="flex items-center gap-3 cursor-pointer select-none">
                 <img src="{{ asset('img/logo.png') }}" alt="Logo du Musée Incrémental"
                     class="h-12 w-12 shrink-0 object-contain mask-radial-farthest-corner">
                 <h1 class="text-lg font-semibold leading-tight tracking-tight sm:text-xl">
@@ -130,6 +130,7 @@
     function usineHeader() {
         return {
             count: 0,
+            clics: 0, // nombre total de clics sur le titre (pour les achievements)
             openShop: false,
             owned: {},
             factories: [
@@ -140,13 +141,29 @@
                 { id: 'quantique',  name: "Claude, sans erreur stp", unlockAt: 1000000, baseCost: 1000000, gainPerSec: 25000 },
             ],
 
+            // Achievement débloqué au premier achat de chaque usine
+            achievementsUsines: {
+                atelier: 'acheter-grok',
+                fonderie: 'acheter-chat',
+                vapeur: 'acheter-gemini',
+                centrale: 'acheter-copilot',
+                quantique: 'acheter-claude',
+            },
+
+            // Achievements débloqués selon le nombre total de clics
+            paliersClics: { 1: 'cliquer-1', 10: 'cliquer-10', 100: 'cliquer-100', 10000: 'cliquer-10000' },
+
             init() {
                 this.count = Number(sessionStorage.getItem('compteur')) || 0;
+                this.clics = Number(sessionStorage.getItem('clics')) || 0;
                 try {
                     this.owned = JSON.parse(sessionStorage.getItem('usines_musee') || '{}') || {};
                 } catch (e) {
                     this.owned = {};
                 }
+
+                // Rattrape les achievements déjà mérités (ex. l'utilisateur vient de se connecter)
+                this.verifierAchievements();
 
                 this.$watch('count', (value) => {
                     const clean = Math.max(0, Number(value) || 0);
@@ -160,6 +177,26 @@
                         this.count = (Number(this.count) || 0) + gain;
                     }
                 }, 1000);
+            },
+
+            cliquer() {
+                this.count++;
+                this.clics++;
+                try { sessionStorage.setItem('clics', this.clics); } catch (e) {}
+                this.verifierAchievements();
+            },
+
+            verifierAchievements() {
+                for (const [palier, code] of Object.entries(this.paliersClics)) {
+                    if (this.clics >= Number(palier)) {
+                        window.debloquerAchievement(code);
+                    }
+                }
+                for (const [usine, code] of Object.entries(this.achievementsUsines)) {
+                    if ((this.owned[usine] || 0) > 0) {
+                        window.debloquerAchievement(code);
+                    }
+                }
             },
 
             getCost(u) {
@@ -198,6 +235,7 @@
                 try {
                     sessionStorage.setItem('usines_musee', JSON.stringify(this.owned));
                 } catch (e) {}
+                window.debloquerAchievement(this.achievementsUsines[u.id]);
             },
         };
     }

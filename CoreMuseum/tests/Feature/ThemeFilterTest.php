@@ -96,7 +96,7 @@ test('the invention page lists its themes under the date', function () {
 
     $this->get(route('invention_detail', $this->robot))
         ->assertOk()
-        ->assertSeeInOrder([$this->robot->date_invention, 'Informatique', 'Medecine', $this->robot->description]);
+        ->assertSeeInOrder([$this->robot->date_invention_formatee, 'Informatique', 'Medecine', $this->robot->description]);
 });
 
 test('the invention page shows no theme list when the invention has none', function () {

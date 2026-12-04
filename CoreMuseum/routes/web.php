@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AchievementController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\InventionController;
 use App\Http\Controllers\MyuserController;
@@ -31,6 +32,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/mon-compte', [MyuserController::class, 'account'])->name('account');
     Route::post('/mon-compte/inventions', [InventionController::class, 'store'])->name('account.inventions.store');
     Route::post('/deconnexion', [MyuserController::class, 'logout'])->name('logout');
+    Route::post('/achievements/{achievement:code}/debloquer', [AchievementController::class, 'unlock'])->name('achievements.unlock');
 });
 
 // Panneau d'administration (affiché dans "Mon compte")

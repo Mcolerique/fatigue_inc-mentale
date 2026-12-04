@@ -160,7 +160,7 @@
                  class="w-full max-w-md translate-y-4 rounded-2xl border border-custom-accent-two bg-white/10 p-6 text-center opacity-0 shadow-xl backdrop-blur transition duration-700 delay-[6000ms] group-has-[input:checked]:translate-y-0 group-has-[input:checked]:opacity-100 motion-reduce:delay-0 motion-reduce:transition-none">
                 <p class="text-sm uppercase tracking-widest text-white/70">La roue a choisi</p>
                 <p class="mt-2 text-3xl font-bold text-custom-accent-one">{{ $winner->nom_invention }}</p>
-                <p class="mt-1 italic">{{ $winner->date_invention }}</p>
+                <p class="mt-1 italic">{{ $winner->date_invention_formatee }}</p>
 
                 {{-- Résultat du pari, rempli par finish() --}}
                 <p class="mt-4 rounded-lg bg-white/10 px-4 py-3 text-sm font-semibold" x-show="resolved && message" x-text="message"></p>
@@ -192,6 +192,7 @@
                     score: 0,
                     bet: 0,
                     stake: 0,                        // mise réellement engagée
+                    allIn: false,                    // tout le score a été misé (achievement "tout perdre")
                     locked: [],                      // copie de la répartition au moment du lancement
                     launched: false,
                     resolved: false,
@@ -199,7 +200,8 @@
                     message: '',
 
                     init() {
-                        try { this.score = Number(localStorage.getItem('compteur')) || 0; } catch (e) {}
+                        // Même stockage que le header (layouts/header), qui est le seul à enregistrer le score
+                        try { this.score = Number(sessionStorage.getItem('compteur')) || 0; } catch (e) {}
                     },
 
                     fmt(m) { return String(m).replace('.', ','); },
@@ -214,10 +216,9 @@
                         this.assign[key] = m;
                     },
 
-                    // Met à jour le score, le localStorage et le header (qui affiche le chiffre)
+                    // Met à jour le score et le transmet au header, qui l'affiche et l'enregistre
                     setScore(v) {
                         this.score = v;
-                        try { localStorage.setItem('compteur', v); } catch (e) {}
                         window.dispatchEvent(new CustomEvent('compteur-set', { detail: v }));
                     },
 
@@ -230,6 +231,7 @@
 
                             // La mise est débitée dès le lancement et la répartition est figée
                             this.stake = bet;
+                            this.allIn = bet === Math.floor(this.score);
                             this.locked = [...this.assign];
                             this.setScore(this.score - bet);
                         } else if (Number(this.bet) < 0) {
@@ -246,6 +248,25 @@
                         setTimeout(() => this.finish(), reduce ? 0 : 6000);
                     },
 
+                    // m : coefficient sorti, diff : gain (ou perte si négatif) du pari
+                    verifierAchievements(m, diff) {
+                        if (m === 2) {
+                            window.debloquerAchievement('roulette-double');
+                        }
+                        if (this.allIn && diff < 0) {
+                            window.debloquerAchievement('roulette-tout-perdre');
+                        }
+
+                        let gainsTotal = 0;
+                        try { gainsTotal = Number(sessionStorage.getItem('roulette_gains_total')) || 0; } catch (e) {}
+                        gainsTotal += Math.max(0, diff);
+                        try { sessionStorage.setItem('roulette_gains_total', gainsTotal); } catch (e) {}
+
+                        if (gainsTotal >= 10000000) {
+                            window.debloquerAchievement('roulette-10-millions');
+                        }
+                    },
+
                     finish() {
                         this.resolved = true;
 
@@ -258,6 +279,7 @@
 
                             this.setScore(this.score + won);
                             this.message = `${landed.name} est sorti avec ×${this.fmt(m)} : ta mise de ${this.stake} devient ${won} (${bilan}).`;
+                            this.verifierAchievements(m, diff);
                         }
 
                         // On défile jusqu'au résultat une fois la carte mise à jour

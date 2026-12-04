@@ -26,6 +26,8 @@
 
     @include('layouts.footer')
 
+    <x-achievements />
+
     @guest
         <x-auth-modal />
     @endguest
