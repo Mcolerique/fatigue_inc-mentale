@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class ThemesSeeder extends Seeder
 {
@@ -12,11 +12,12 @@ class ThemesSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table("themes")->insert(["nom" => "medecine"]);
-        DB::table("themes")->insert(["nom" => "informatique"]);
-        DB::table("themes")->insert(["nom" => "science"]);
-        DB::table("themes")->insert(["nom" => "construction"]);
-        DB::table("themes")->insert(["nom" => "mecanique"]);
-        DB::table("themes")->insert(["nom" => "divers"]);
-        DB::table("themes")->insert(["nom" => "litterature"]);
+        DB::table('themes')->insert(['nom' => 'medecine']);
+        DB::table('themes')->insert(['nom' => 'informatique']);
+        DB::table('themes')->insert(['nom' => 'science']);
+        DB::table('themes')->insert(['nom' => 'construction']);
+        DB::table('themes')->insert(['nom' => 'mecanique']);
+        DB::table('themes')->insert(['nom' => 'divers']);
+        DB::table('themes')->insert(['nom' => 'litterature']);
     }
+}
