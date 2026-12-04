@@ -52,9 +52,9 @@ test('la frise trie les inventions par date', function () {
 
 test('les inventions du seeder et celles du formulaire sont triées ensemble par date', function () {
     $this->seed(InventionSeeder::class);
-    creerInvention(['nom_invention' => 'Ajoutée via le formulaire', 'date_invention' => '2027-06-15']);
+    creerInvention(['nom_invention' => 'Ajoutée via le formulaire', 'date_invention' => '2026-12-31']);
 
     $this->get(route('invention_accueil'))
         ->assertOk()
-        ->assertSeeInOrder(['Monster en poudre', 'Ajoutée via le formulaire', 'Linux 2']);
+        ->assertSeeInOrder(['Ajoutée via le formulaire', 'Monster en poudre', 'Balatro 2']);
 });
