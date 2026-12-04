@@ -10,5 +10,5 @@
         <a
             class="font-semibold rounded-md px-4 py-4 text-sm transition hover:bg-custom-bg-two: hover:bg-custom-accent-one hover:text-custom-bg-two"href="{{ route('view_defis') }}">Défis</a>
     </nav>
-    <p class="italic text-center mt-2">© 2026 Mon Site. Tous droits réservés.</p>
+    <p class="italic text-center mt-2">© 2026 Musée incrémental. Tous droits réservés.</p>
 </footer>
