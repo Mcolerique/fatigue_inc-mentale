@@ -6,7 +6,7 @@
         {{-- Logo + titre (clic uniquement sur logo/titre) --}}
         <div class="flex items-center gap-4 shrink-0">
 
-            <a x-on:click="count += clickGain()" class="flex items-center gap-3 cursor-pointer select-none">
+            <a x-on:click="cliquer()" class="flex items-center gap-3 cursor-pointer select-none">
                 <img src="{{ asset('img/logo.png') }}" alt="Logo du Musée Incrémental"
                     class="h-12 w-12 shrink-0 object-contain mask-radial-farthest-corner">
                 <h1 class="text-lg font-semibold leading-tight tracking-tight sm:text-xl">
@@ -162,52 +162,17 @@
     function usineHeader() {
         return {
             count: 0,
-            <<
-            << << < HEAD
             clics: 0, // nombre total de clics sur le titre (pour les achievements)
-            ===
-            === =
             rebirths: 0,
             rebirthCost: 1000000000, // 1 milliard
-            >>>
-            >>> > d5ec65c2c58e264b6ac039358a757bcc02fb5ec5
             openShop: false,
             owned: {},
-            factories: [{
-                    id: 'atelier',
-                    name: "Grok",
-                    unlockAt: 100,
-                    baseCost: 100,
-                    gainPerSec: 2.5
-                },
-                {
-                    id: 'fonderie',
-                    name: "Chat",
-                    unlockAt: 1000,
-                    baseCost: 1000,
-                    gainPerSec: 25
-                },
-                {
-                    id: 'vapeur',
-                    name: "Gemini",
-                    unlockAt: 10000,
-                    baseCost: 10000,
-                    gainPerSec: 250
-                },
-                {
-                    id: 'centrale',
-                    name: "Copilot",
-                    unlockAt: 100000,
-                    baseCost: 100000,
-                    gainPerSec: 2500
-                },
-                {
-                    id: 'quantique',
-                    name: "Claude, sans erreur stp",
-                    unlockAt: 1000000,
-                    baseCost: 1000000,
-                    gainPerSec: 25000
-                },
+            factories: [
+                { id: 'atelier',   name: "Grok",                    unlockAt: 100,     baseCost: 100,     gainPerSec: 2.5 },
+                { id: 'fonderie',  name: "Chat",                    unlockAt: 1000,    baseCost: 1000,    gainPerSec: 25 },
+                { id: 'vapeur',    name: "Gemini",                  unlockAt: 10000,   baseCost: 10000,   gainPerSec: 250 },
+                { id: 'centrale',  name: "Copilot",                 unlockAt: 100000,  baseCost: 100000,  gainPerSec: 2500 },
+                { id: 'quantique', name: "Claude, sans erreur stp", unlockAt: 1000000, baseCost: 1000000, gainPerSec: 25000 },
             ],
 
             // Achievement débloqué au premier achat de chaque usine
@@ -220,20 +185,15 @@
             },
 
             // Achievements débloqués selon le nombre total de clics
-            paliersClics: {
-                1: 'cliquer-1',
-                10: 'cliquer-10',
-                100: 'cliquer-100',
-                10000: 'cliquer-10000'
-            },
+            paliersClics: { 1: 'cliquer-1', 10: 'cliquer-10', 100: 'cliquer-100', 10000: 'cliquer-10000' },
+
+            // Achievements débloqués selon le nombre de rebirths (prestige)
+            paliersRebirths: { 1: 'prestige-1', 2: 'prestige-2', 3: 'prestige-3' },
 
             init() {
-                this.count = Number(sessionStorage.getItem('compteur')) || 0; <<
-                << << < HEAD
-                this.clics = Number(sessionStorage.getItem('clics')) || 0; ===
-                === =
-                this.rebirths = Math.max(0, Number(sessionStorage.getItem('rebirths_musee')) || 0); >>>
-                >>> > d5ec65c2c58e264b6ac039358a757bcc02fb5ec5
+                this.count = Number(sessionStorage.getItem('compteur')) || 0;
+                this.clics = Number(sessionStorage.getItem('clics')) || 0;
+                this.rebirths = Math.max(0, Number(sessionStorage.getItem('rebirths_musee')) || 0);
                 try {
                     this.owned = JSON.parse(sessionStorage.getItem('usines_musee') || '{}') || {};
                 } catch (e) {
@@ -245,16 +205,12 @@
 
                 this.$watch('count', (value) => {
                     const clean = Math.max(0, Number(value) || 0);
-                    try {
-                        sessionStorage.setItem('compteur', clean);
-                    } catch (e) {}
+                    try { sessionStorage.setItem('compteur', clean); } catch (e) {}
                     this.$dispatch('compteur-changed', clean);
                 });
 
                 this.$nextTick(() => {
-                    window.dispatchEvent(new CustomEvent('rebirth-changed', {
-                        detail: this.multiplier()
-                    }));
+                    window.dispatchEvent(new CustomEvent('rebirth-changed', { detail: this.multiplier() }));
                 });
 
                 setInterval(() => {
@@ -265,14 +221,10 @@
                 }, 1000);
             },
 
-            <<
-            << << < HEAD
             cliquer() {
-                this.count++;
+                this.count += this.clickGain();
                 this.clics++;
-                try {
-                    sessionStorage.setItem('clics', this.clics);
-                } catch (e) {}
+                try { sessionStorage.setItem('clics', this.clics); } catch (e) {}
                 this.verifierAchievements();
             },
 
@@ -286,93 +238,92 @@
                     if ((this.owned[usine] || 0) > 0) {
                         window.debloquerAchievement(code);
                     }
-                } ===
-                === =
-                multiplier() {
-                        return Math.pow(1.2, this.rebirths);
-                    },
+                }
+                for (const [palier, code] of Object.entries(this.paliersRebirths)) {
+                    if (this.rebirths >= Number(palier)) {
+                        window.debloquerAchievement(code);
+                    }
+                }
+            },
 
-                    nextMultiplier() {
-                        return Math.pow(1.2, this.rebirths + 1);
-                    },
+            multiplier() {
+                return Math.pow(1.2, this.rebirths);
+            },
 
-                    clickGain() {
-                        return this.multiplier();
-                    },
+            nextMultiplier() {
+                return Math.pow(1.2, this.rebirths + 1);
+            },
 
-                    canRebirth() {
-                        return (Number(this.count) || 0) >= this.rebirthCost;
-                    },
+            clickGain() {
+                return this.multiplier();
+            },
 
-                    doRebirth() {
-                        if (!this.canRebirth()) return;
-                        this.rebirths += 1;
-                        this.owned = {};
-                        this.count = 0;
-                        try {
-                            sessionStorage.setItem('rebirths_musee', String(this.rebirths));
-                            sessionStorage.setItem('usines_musee', '{}');
-                            sessionStorage.setItem('compteur', '0');
-                        } catch (e) {}
-                        this.$dispatch('compteur-changed', 0);
-                        window.dispatchEvent(new CustomEvent('rebirth-changed', {
-                            detail: this.multiplier()
-                        }));
-                    },
+            canRebirth() {
+                return (Number(this.count) || 0) >= this.rebirthCost;
+            },
 
-                    formatGain(val) {
-                        const rounded = Math.round(val * 100) / 100;
-                        return Number.isInteger(rounded) ?
-                            rounded.toLocaleString('fr-FR') :
-                            rounded.toLocaleString('fr-FR', {
-                                minimumFractionDigits: 1,
-                                maximumFractionDigits: 2
-                            }); >>>
-                        >>> > d5ec65c2c58e264b6ac039358a757bcc02fb5ec5
-                    },
+            doRebirth() {
+                if (!this.canRebirth()) return;
+                this.rebirths += 1;
+                this.owned = {};
+                this.count = 0;
+                try {
+                    sessionStorage.setItem('rebirths_musee', String(this.rebirths));
+                    sessionStorage.setItem('usines_musee', '{}');
+                    sessionStorage.setItem('compteur', '0');
+                } catch (e) {}
+                this.$dispatch('compteur-changed', 0);
+                window.dispatchEvent(new CustomEvent('rebirth-changed', { detail: this.multiplier() }));
+                this.verifierAchievements();
+            },
 
-                    getCost(u) {
-                        const qty = this.owned[u.id] || 0;
-                        return Math.floor(u.baseCost * Math.pow(1.15, qty));
-                    },
+            formatGain(val) {
+                const rounded = Math.round(val * 100) / 100;
+                return Number.isInteger(rounded)
+                    ? rounded.toLocaleString('fr-FR')
+                    : rounded.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+            },
 
-                    isUnlocked(u) {
-                        return (Number(this.count) || 0) >= u.unlockAt || (this.owned[u.id] || 0) > 0;
-                    },
+            getCost(u) {
+                const qty = this.owned[u.id] || 0;
+                return Math.floor(u.baseCost * Math.pow(1.15, qty));
+            },
 
-                    canBuy(u) {
-                        return this.isUnlocked(u) && (Number(this.count) || 0) >= this.getCost(u);
-                    },
+            isUnlocked(u) {
+                return (Number(this.count) || 0) >= u.unlockAt || (this.owned[u.id] || 0) > 0;
+            },
 
-                    hasAffordableUnlocked() {
-                        return this.factories.some((u) => this.canBuy(u));
-                    },
+            canBuy(u) {
+                return this.isUnlocked(u) && (Number(this.count) || 0) >= this.getCost(u);
+            },
 
-                    totalFactories() {
-                        return Object.values(this.owned).reduce((sum, qty) => sum + (Number(qty) || 0), 0);
-                    },
+            hasAffordableUnlocked() {
+                return this.factories.some((u) => this.canBuy(u));
+            },
 
-                    unitGainPerSec(u) {
-                        return u.gainPerSec * 0.5 * this.multiplier();
-                    },
+            totalFactories() {
+                return Object.values(this.owned).reduce((sum, qty) => sum + (Number(qty) || 0), 0);
+            },
 
-                    prodPerSec() {
-                        return this.factories.reduce((sum, u) => {
-                            const qty = this.owned[u.id] || 0;
-                            return sum + qty * this.unitGainPerSec(u);
-                        }, 0);
-                    },
+            unitGainPerSec(u) {
+                return u.gainPerSec * 0.5 * this.multiplier();
+            },
 
-                    buy(u) {
-                        if (!this.canBuy(u)) return;
-                        const cost = this.getCost(u);
-                        this.count = (Number(this.count) || 0) - cost;
-                        this.owned[u.id] = (this.owned[u.id] || 0) + 1;
-                        try {
-                            sessionStorage.setItem('usines_musee', JSON.stringify(this.owned));
-                        } catch (e) {}
-                        window.debloquerAchievement(this.achievementsUsines[u.id]);
-                    },
-            };
-        }
+            prodPerSec() {
+                return this.factories.reduce((sum, u) => {
+                    const qty = this.owned[u.id] || 0;
+                    return sum + qty * this.unitGainPerSec(u);
+                }, 0);
+            },
+
+            buy(u) {
+                if (!this.canBuy(u)) return;
+                const cost = this.getCost(u);
+                this.count = (Number(this.count) || 0) - cost;
+                this.owned[u.id] = (this.owned[u.id] || 0) + 1;
+                try { sessionStorage.setItem('usines_musee', JSON.stringify(this.owned)); } catch (e) {}
+                window.debloquerAchievement(this.achievementsUsines[u.id]);
+            },
+        };
+    }
 </script>
